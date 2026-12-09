@@ -1,20 +1,20 @@
-/**
- * Placeholder starting point.
- *
- * This is a coaching starter, not a finished app. Do NOT ask the AI to fill in
- * the whole Weather Dashboard here — read TASK.md, plan the approach with your
- * assistant, and build it in small, understood steps. Replace this component as
- * you go, and record each decision in CHANGELOG.md.
- */
+import { useState } from 'react';
+import type { SavedLocation } from './types/weather';
+import { MOCK_SAVED_LOCATIONS } from './mocks/savedLocations.mock';
+
 export function App() {
+  const [locations, _setLocations] = useState<SavedLocation[]>(MOCK_SAVED_LOCATIONS);
+
   return (
-    <main>
+    <main className="app-shell">
       <h1>Weather Dashboard — start here</h1>
-      <p>
-        Open <code>TASK.md</code> for the requirements, then work through them with your AI
-        assistant as a coach (see <code>CLAUDE.md</code>). Log every decision in{' '}
-        <code>CHANGELOG.md</code>.
-      </p>
+      <section aria-label="Saved locations">
+        <ul className="saved-locations__list">
+          {locations.map((location) => (
+            <li key={location.id}></li>
+          ))}
+        </ul>
+      </section>
     </main>
   );
 }
