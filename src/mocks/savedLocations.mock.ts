@@ -1,0 +1,62 @@
+import type { SavedLocation } from '../types/weather';
+
+export const MOCK_SAVED_LOCATIONS: SavedLocation[] = [
+  {
+    id: '2950159',
+    name: 'Berlin',
+    region: 'State of Berlin',
+    country: 'Germany',
+    latitude: 52.52437,
+    longitude: 13.41053,
+    units: 'metric',
+    status: 'success',
+    weather: {
+      tempC: 14,
+      code: 3,
+      windSpeedKmh: 12,
+      fetchedAt: 1765290600000,
+    },
+  },
+  {
+    id: '4659557',
+    name: 'Springfield',
+    region: 'Tennessee',
+    country: 'United States',
+    latitude: 36.50921,
+    longitude: -86.885,
+    units: 'imperial',
+    status: 'success',
+    weather: {
+      tempC: 20,
+      code: 0,
+      windSpeedKmh: 5,
+      fetchedAt: 1765290600000,
+    },
+  },
+  {
+    id: '2643743',
+    name: 'London',
+    country: 'United Kingdom',
+    latitude: 51.50853,
+    longitude: -0.12574,
+    units: 'metric',
+    status: 'loading',
+    weather: {
+      tempC: 9,
+      code: 61,
+      windSpeedKmh: 18,
+      fetchedAt: 1765289700000,
+    },
+  },
+  {
+    id: '3413829',
+    name: 'Reykjavik',
+    region: 'Capital Region',
+    country: 'Iceland',
+    latitude: 64.14658,
+    longitude: -21.94263,
+    units: 'metric',
+    status: 'error',
+    error: 'Network timeout while syncing sector data',
+  },
+];
