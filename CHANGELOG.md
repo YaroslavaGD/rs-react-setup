@@ -63,3 +63,11 @@
 - **Decision & justification:** Kept as `windSpeedKmh?: number`, always stored in km/h as Open-Meteo returns it; converted to mph at render time when `units === 'imperial'`, same as `tempC`. The student needs wind speed for the state priority of the weather graphic (wind / storm) and for details in the main card.
 - **Concepts explained:** None new.
 - **TODO:** Decide where the conversion helpers live; keep the optional graphic component after the core features.
+
+## 2026-12-10 — `SavedLocationItem`: headings and status design
+
+- **Did:** Student started `SavedLocationItem` (heading with name and coordinates, formatting helpers in `utils/weatherFormat.ts`, own CSS) and showed the list in `App` with `key={location.id}` on the `<li>`.
+- **Options considered:** Not presented as options; the student described the design herself. Review pointed out heading hierarchy, a file name typo and unused leftovers.
+- **Decision & justification:** Headings: `h1` for the dashboard, `h2` "Saved locations" for the block, `h3` for each location name. `Heading` stays a separate component — a separate block for readability, and later metrics, errors and buttons will be separate blocks too, easy to extract later. Statuses: `idle` shows the cached weather (or `--` and OFFLINE without a snapshot); `loading` keeps old data (or `--`), shows SYNCING and disables the buttons; `success` shows temperature in °C/°F, the code description and wind; `error` shows OFFLINE if there is no valid snapshot and the error text with `role="alert"`, buttons enabled.
+- **Concepts explained:** `key` on the outermost element returned from `map`.
+- **TODO:** Rule for `error` with an existing snapshot; what status an item gets after loading from `localStorage`; whether Remove is disabled while loading; rename `SavedLoactionItem.tsx`; `useState` in `App` is only a placeholder for mocks, the state-tool decision is still open.
