@@ -47,3 +47,19 @@
 - **Decision & justification:** By file type, with a folder per component. File type — the student has used it before, the project is small, and they don't want to spend time defining feature boundaries. Folder per component — tests and styles sit next to the component, easier to navigate.
 - **Concepts explained:** General properties of the by-type and by-feature layouts.
 - **TODO:** `state/` in the draft implies `useReducer`, which is not decided yet. `App.tsx` currently lives in `src/` (imported by `main.tsx` and its test). Fix name typos (`useLocalStorage`, `formatTemperature.ts`). Align the `Status` / `RequestStatus` naming. The weather graphic component is optional and goes after the core features.
+
+## 2026-12-09 — Types: `SavedLocation` shape and stored temperature
+
+- **Did:** Student wrote `src/types/weather.ts` (renamed from `.tsx`, no JSX inside) and a mock list of saved locations. After review the weather snapshot is back to the task's field names (`tempC`, `code`, `fetchedAt: number`); `weather` and `error` are optional again; `region` and `country` (from geocoding `admin1` and `country`) and optional `windSpeed` are extra fields. Mock data still follows the old shape and needs updating.
+- **Options considered:** Keep own shape vs follow the fixed shape from Feature 4; store temperature in the location's units vs always in Celsius; store a text description vs compute it from the code. Criteria: the fixed shape in the task, stale data in `localStorage`, serialising and comparing timestamps.
+- **Decision & justification:** Temperature is stored in °C as Open-Meteo returns it, `units` is only a display setting and °F is computed at render time. `fetchedAt` is a millisecond timestamp — easier to serialise, compare and format. No stored `description`: the code is enough, the text is computed from a lookup at render time. Saved for the card: `id` (string), `name`, `region`, `country`, `latitude`, `longitude`.
+- **Concepts explained:** Fields of the stored object are fixed by the task; extra fields are allowed.
+- **TODO:** Update mock data to the current types. Decide whether `windSpeed` stays and in which unit. Write the pure conversion and weather-code description functions (candidates for unit tests).
+
+## 2026-12-09 — Types: wind speed
+
+- **Did:** Student renamed the optional wind field to `windSpeedKmh` and updated the mock data to the current types.
+- **Options considered:** Drop the field, or keep it and store it in the location's units or always in one unit (same question as for temperature).
+- **Decision & justification:** Kept as `windSpeedKmh?: number`, always stored in km/h as Open-Meteo returns it; converted to mph at render time when `units === 'imperial'`, same as `tempC`. The student needs wind speed for the state priority of the weather graphic (wind / storm) and for details in the main card.
+- **Concepts explained:** None new.
+- **TODO:** Decide where the conversion helpers live; keep the optional graphic component after the core features.
