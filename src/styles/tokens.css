@@ -18,7 +18,6 @@
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-mono: 'JetBrains Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
 
-  --container-max: 960px;
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;
@@ -26,9 +25,41 @@
   --space-6: 24px;
   --space-8: 32px;
 
+  --container-max: 960px;
   --control-height: 40px;
   --border-width: 1px;
   --focus-ring: 2px solid var(--color-ink-primary);
-
   --transition-fast: 140ms ease;
+
+  --inset-card: var(--space-1);
+  --inset-alert: var(--space-2) var(--space-3);
+  --inset-badge: 2px 6px; /* state */
+  --gap-stack-tight: var(--space-1); /* header + coords */
+  --gap-stack: var(--space-2); /* metrics */
+  --gap-section: var(--space-3);
+  --gap-grid: var(--space-4); /* between cards and sections */
+  --gap-page: var(--space-6); /*vertical sections*/
+
+  --text-page-title: 24px;
+  --text-hero-temp: 36px;
+  --text-card-temp: 28px;
+  --text-card-temp-mobile: 24px;
+  --text-card-title: 13px;
+  --text-body: 14px;
+  --text-meta: 12px;
+  --text-badge: 11px;
+  --text-action: 11px;
+
+  --lh-tight: 1.05;
+  --lh-heading: 1.3;
+  --lh-body: 1.45;
+  --lh-compact: 1.25;
+
+  --tracking-title: 0.01em;
+  --tracking-badge: 0.06em;
+  --tracking-action: 0.05em;
+
+  --action-card-height: 36px;
+  --card-min-width: 280px;
+  --error-accent-width: 3px;
 }
