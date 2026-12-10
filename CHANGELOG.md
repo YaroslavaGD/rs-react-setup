@@ -71,3 +71,19 @@
 - **Decision & justification:** Headings: `h1` for the dashboard, `h2` "Saved locations" for the block, `h3` for each location name. `Heading` stays a separate component — a separate block for readability, and later metrics, errors and buttons will be separate blocks too, easy to extract later. Statuses: `idle` shows the cached weather (or `--` and OFFLINE without a snapshot); `loading` keeps old data (or `--`), shows SYNCING and disables the buttons; `success` shows temperature in °C/°F, the code description and wind; `error` shows OFFLINE if there is no valid snapshot and the error text with `role="alert"`, buttons enabled.
 - **Concepts explained:** `key` on the outermost element returned from `map`.
 - **TODO:** Rule for `error` with an existing snapshot; what status an item gets after loading from `localStorage`; whether Remove is disabled while loading; rename `SavedLoactionItem.tsx`; `useState` in `App` is only a placeholder for mocks, the state-tool decision is still open.
+
+## 2026-12-10 — `SavedLocations` list component
+
+- **Did:** Student wrote `SavedLocations` (empty state, grid list, one column on mobile) and moved the list out of `App`; renamed the item file to `SavedLocationItem.tsx`, applied the title class and added `data-status`. `build`, `lint`, `format` and `test` pass.
+- **Options considered:** Not presented; reviewed the student's code.
+- **Decision & justification:** Unresolved (not student's call) — no justification asked yet for keeping the empty state inline instead of the planned `EmptySavedState` component.
+- **Concepts explained:** None new.
+- **TODO:** Add the planned `h2` "Saved locations"; check the semantics of `<output>` for the empty state; align the props type name; remove the commented-out import in `App`.
+
+## 2026-12-10 — `SavedLocations`: heading, `useId`, empty state
+
+- **Did:** Student added a visible `h2` linked to the section with `useId` and `aria-labelledby`, replaced `<output>` with `<p>`, removed the leftover export and commented import. Lint, type check and tests pass; format check flags `SavedLocations.tsx`.
+- **Options considered:** `<output>` vs another element for a static hint; empty state inline vs a separate `EmptySavedState` component.
+- **Decision & justification:** `<p>` — `output` is for results of calculations or user actions, this is a static message, not a live notification. Empty state stays inside `SavedLocations` while it is one short line with no logic or state of its own. `h2` with an id to link the section to its heading.
+- **Concepts explained:** What a hook is and the top-level rule; `useId` gives a stable id tied to a component's place in the tree, while `key` must come from the data.
+- **TODO:** Run `pnpm format:fix`; style the heading class or remove it.
