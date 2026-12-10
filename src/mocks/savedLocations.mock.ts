@@ -59,4 +59,69 @@ export const MOCK_SAVED_LOCATIONS: SavedLocation[] = [
     status: 'error',
     error: 'Network timeout while syncing sector data',
   },
+
+  // error with update, but with old weather, 25 min earlier
+  {
+    id: 'berlin-stale-error',
+    name: 'Berlin',
+    region: 'State of Berlin',
+    country: 'Germany',
+    latitude: 52.52,
+    longitude: 13.41,
+    units: 'metric',
+    status: 'error',
+    error: 'Network timeout while syncing sector data',
+    weather: {
+      tempC: 11,
+      code: 2,
+      windSpeedKmh: 16,
+      fetchedAt: Date.now() - 1000 * 60 * 25,
+    },
+  },
+
+  // error without weather and with empty error
+  {
+    id: 'oslo-empty-error',
+    name: 'Oslo',
+    country: 'Norway',
+    latitude: 59.91,
+    longitude: 10.75,
+    units: 'metric',
+    status: 'error',
+    error: '   ',
+  },
+
+  // without windSpeedKmh
+  {
+    id: 'kyoto-no-wind',
+    name: 'Kyoto',
+    country: 'Japan',
+    latitude: 35.01,
+    longitude: 135.77,
+    units: 'imperial',
+    status: 'success',
+    weather: {
+      tempC: 18,
+      code: 0,
+      fetchedAt: Date.now() - 1000 * 60 * 5,
+    },
+  },
+
+  // update error, but weather two days before
+  {
+    id: 'hamburg-stale-two-days',
+    name: 'Hamburg',
+    country: 'Germany',
+    latitude: 53.55,
+    longitude: 9.99,
+    units: 'metric',
+    status: 'error',
+    error: 'Failed to reach weather service',
+    weather: {
+      tempC: 4,
+      code: 61,
+      windSpeedKmh: 22,
+      fetchedAt: Date.now() - 1000 * 60 * 60 * 48,
+    },
+  },
 ];

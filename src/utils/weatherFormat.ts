@@ -75,3 +75,27 @@ export function formatWindSpeed(windSpeedKmh: number, units: Units): string {
   const label = units === 'imperial' ? ' mph' : ' km/h';
   return `${value}${label}`;
 }
+export function formatUpdatedTime(fetchedAt: number, now = Date.now()): string {
+  const date = new Date(fetchedAt);
+  const today = new Date(now);
+  const isSameDay =
+    date.getFullYear() === today.getFullYear() &&
+    date.getMonth() === today.getMonth() &&
+    date.getDate() === today.getDate();
+
+  const time = date.toLocaleTimeString([], {
+    hour: '2-digit',
+    minute: '2-digit',
+  });
+
+  if (isSameDay) {
+    return time;
+  }
+
+  const dayLabel = date.toLocaleDateString([], {
+    month: 'short',
+    day: 'numeric',
+  });
+
+  return `${dayLabel}, ${time}`;
+}
