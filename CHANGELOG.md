@@ -103,3 +103,11 @@
 - **Decision & justification:** `queryByRole` for the absent list — `getByRole` would throw when nothing is found, while here the element must not be found; `queryByRole` returns `null`, so `.not.toBeInTheDocument()` works.
 - **Concepts explained:** The regex `u` flag.
 - **TODO:** Done the same day: the student added the assertion that the empty message is absent when there are cities and fixed the lint warning and format; tests, lint, format and type check pass.
+
+## 2026-12-10 — Weather formatting helpers
+
+- **Did:** Student added pure helpers to `utils/weatherFormat.ts`: weather-code lookup with a fallback, temperature and wind-speed conversion, and formatting with unit labels.
+- **Options considered:** Not presented; the student wrote the functions from the earlier questions (inputs, outputs, where to round, unknown code).
+- **Decision & justification:** Conversion (returns a number) is separate from formatting (returns a string); rounding only at display; unknown code shows `Weather code N`. `toDisplayTemperature` returns a plain number in the needed units for calculations or graphics, `formatTemperature` turns it into a ready string with the degree sign and scale for the screen.
+- **Concepts explained:** None new.
+- **TODO:** Compare the code lookup with the Open-Meteo table; unit tests for the helpers; handle a missing `windSpeedKmh` in the component; run `pnpm format:fix`.
