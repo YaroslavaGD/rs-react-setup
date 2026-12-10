@@ -87,3 +87,19 @@
 - **Decision & justification:** `<p>` — `output` is for results of calculations or user actions, this is a static message, not a live notification. Empty state stays inside `SavedLocations` while it is one short line with no logic or state of its own. `h2` with an id to link the section to its heading.
 - **Concepts explained:** What a hook is and the top-level rule; `useId` gives a stable id tied to a component's place in the tree, while `key` must come from the data.
 - **TODO:** Run `pnpm format:fix`; style the heading class or remove it.
+
+## 2026-12-10 — First component test: empty `SavedLocations`
+
+- **Did:** Student wrote a test for the empty state: finds the `h2` by role and level, the message by text, and asserts there is no list. Tests pass; lint and type check fail on the not-yet-used `baseLocations`, lint also warns about the missing `u` regex flag.
+- **Options considered:** `getBy` / `queryBy` / `findBy` queries; searching by role or by visible text.
+- **Decision & justification:** Unresolved (not student's call) — reason for these assertions not asked yet.
+- **Concepts explained:** React Testing Library query families; asserting absence with `queryBy`.
+- **TODO:** Second scenario (list with cities); fix lint and type errors; overall test strategy is still open.
+
+## 2026-12-10 — Second component test: list with saved locations
+
+- **Did:** Student confirmed the first test can fail, added the `u` flag there, and wrote a second test: two list items and both location headings are visible. 3 tests and the type check pass; one lint warning (`u` flag) and a format issue remain.
+- **Options considered:** Not presented; reviewed the student's test.
+- **Decision & justification:** `queryByRole` for the absent list — `getByRole` would throw when nothing is found, while here the element must not be found; `queryByRole` returns `null`, so `.not.toBeInTheDocument()` works.
+- **Concepts explained:** The regex `u` flag.
+- **TODO:** Done the same day: the student added the assertion that the empty message is absent when there are cities and fixed the lint warning and format; tests, lint, format and type check pass.
