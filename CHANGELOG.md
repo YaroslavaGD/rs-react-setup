@@ -109,5 +109,6 @@
 - **Did:** Student added pure helpers to `utils/weatherFormat.ts`: weather-code lookup with a fallback, temperature and wind-speed conversion, and formatting with unit labels.
 - **Options considered:** Not presented; the student wrote the functions from the earlier questions (inputs, outputs, where to round, unknown code).
 - **Decision & justification:** Conversion (returns a number) is separate from formatting (returns a string); rounding only at display; unknown code shows `Weather code N`. `toDisplayTemperature` returns a plain number in the needed units for calculations or graphics, `formatTemperature` turns it into a ready string with the degree sign and scale for the screen.
+- **Tests (same day):** Student wrote unit tests for `formatCoordinates`, `formatLocationHeader` and `getWeatherDescription` (known and unknown code); the missing weather codes were added. Temperature and wind helpers are not tested yet. 7 tests, lint, format and type check pass.
 - **Concepts explained:** None new.
 - **TODO:** Compare the code lookup with the Open-Meteo table; unit tests for the helpers; handle a missing `windSpeedKmh` in the component; run `pnpm format:fix`.
