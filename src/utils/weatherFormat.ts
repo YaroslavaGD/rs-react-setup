@@ -1,4 +1,4 @@
-import type { Units } from '../types/weather';
+import type { Units, WeatherCategory } from '../types/weather';
 
 const WEATHER_CODE_DESCRIPTIONS: Record<number, string> = {
   0: 'Clear sky',
@@ -99,4 +99,39 @@ export function formatUpdatedTime(fetchedAt: number, now = Date.now()): string {
   });
 
   return `${dayLabel}, ${time}`;
+}
+
+const WEATHER_CATEGORY_BY_CODE: Record<number, WeatherCategory> = {
+  0: 'sunny',
+  1: 'sunny',
+  2: 'cloudy',
+  3: 'cloudy',
+  45: 'fog',
+  48: 'fog',
+  51: 'rain',
+  53: 'rain',
+  55: 'rain',
+  56: 'rain',
+  57: 'rain',
+  61: 'rain',
+  63: 'rain',
+  65: 'rain',
+  66: 'rain',
+  67: 'rain',
+  80: 'rain',
+  81: 'rain',
+  82: 'rain',
+  71: 'snow',
+  73: 'snow',
+  75: 'snow',
+  77: 'snow',
+  85: 'snow',
+  86: 'snow',
+  95: 'storm',
+  96: 'storm',
+  99: 'storm',
+};
+
+export function getWeatherCategory(code: number): WeatherCategory {
+  return WEATHER_CATEGORY_BY_CODE[code] ?? 'cloudy';
 }

@@ -20,3 +20,5 @@ export interface SavedLocation {
   status: Status;
   error?: string;
 }
+
+export type WeatherCategory = 'sunny' | 'cloudy' | 'fog' | 'rain' | 'snow' | 'storm';
