@@ -83,7 +83,7 @@ export function formatUpdatedTime(fetchedAt: number, now = Date.now()): string {
     date.getMonth() === today.getMonth() &&
     date.getDate() === today.getDate();
 
-  const time = date.toLocaleTimeString([], {
+  const time = date.toLocaleTimeString('en-GB', {
     hour: '2-digit',
     minute: '2-digit',
   });
@@ -92,9 +92,10 @@ export function formatUpdatedTime(fetchedAt: number, now = Date.now()): string {
     return time;
   }
 
-  const dayLabel = date.toLocaleDateString([], {
-    month: 'short',
+  const dayLabel = date.toLocaleDateString('en-GB', {
     day: 'numeric',
+    month: 'short',
+    year: date.getFullYear() === today.getFullYear() ? undefined : 'numeric',
   });
 
   return `${dayLabel}, ${time}`;
