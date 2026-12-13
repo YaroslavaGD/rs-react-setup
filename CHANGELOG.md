@@ -143,3 +143,11 @@
 - **Concepts explained:** Controlling time in tests: passing `now` as a parameter vs fake timers; local `new Date(y, m, d, h, min)` vs a UTC string with `Z`; the machine locale changes names, order and clock format; coverage does not prove the other-day branch is asserted.
 - **Skills used:** /explain, /options
 - **TODO:** Look at the card with an old snapshot from the user's side (the `Cached` mark is small; whether it needs a stronger visual distinction is the student's call); tests for `SavedLocationItem`.
+
+## 2026-12-13 — Weather categories and description badge
+
+- **Did:** Student added `WeatherCategory` (`sunny`, `cloudy`, `fog`, `rain`, `snow`, `storm`) to the types and `getWeatherCategory(code)` to `utils/weatherFormat.ts` (unknown code falls back to `cloudy`), with two tests (one code per category plus a border case, and the fallback). The separate `[ CATEGORY ]` badge was removed; the weather description itself is now styled as a badge (CSS brackets with empty alt text). Also changed the `SavedLocations` heading text (`Saved locations // Registered Sectors (n)`), card padding and title clamping. 19 tests, 100% coverage, lint and type check pass; the format check fails on one file.
+- **Options considered:** Not presented; the student added it on their own.
+- **Decision & justification (student's words):** The separate badge was redundant with the description, so the description became the badge and `aria-hidden` is not needed. The six categories and the conversion stay: there are six weather pictures, meant for illustration, not for exact display; `cloudy` is the neutral picture for unknown codes. The heading was changed to match the narrative of the interface.
+- **Concepts explained:** None new.
+- **TODO:** The category is not used in the UI yet (pictures not added); check how the new heading reads for a screen reader; remove the commented-out CSS line; `pnpm format:fix`.
