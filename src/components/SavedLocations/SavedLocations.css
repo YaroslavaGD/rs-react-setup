@@ -12,7 +12,7 @@
   font-weight: 700;
   letter-spacing: var(--tracking-badge);
   text-transform: uppercase;
-  color: var(--color-ink-muted);
+  color: var(--color-ink-primary);
 }
 
 .saved-locations__list {

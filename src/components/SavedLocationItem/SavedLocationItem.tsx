@@ -26,12 +26,17 @@ const CLASSES = {
   stale: 'saved-location-item__stale tabular-nums',
   error: 'saved-location-item__error',
   srOnly: 'sr-only',
+  actions: 'saved-location-item__actions',
+  button: 'saved-location-item__button',
+  buttonPrimary: 'saved-location-item__button--primary',
 };
 
 const FALLBACK_ERROR = 'Failed to update weather.';
 
 interface SavedLocationItemProps {
   location: SavedLocation;
+  onRefetch: (id: string) => void;
+  onRemove: (id: string) => void;
 }
 
 interface HeadingProps {
@@ -95,13 +100,52 @@ function Metrics({ weather, units, error }: MetricsProps) {
   );
 }
 
-export function SavedLocationItem({ location }: SavedLocationItemProps) {
-  const { name, region, country, latitude, longitude, units, status, error, weather } = location;
+interface ActionsProps {
+  locationId: string;
+  accessibleName: string;
+  isLoading: boolean;
+  onRefetch: (id: string) => void;
+  onRemove: (id: string) => void;
+}
+
+function Actions({ locationId, accessibleName, isLoading, onRefetch, onRemove }: ActionsProps) {
+  const refetchLabel = isLoading ? 'Refetching' : 'Refetch';
+
+  return (
+    <footer className={CLASSES.actions}>
+      <button
+        type="button"
+        className={`${CLASSES.button} ${CLASSES.buttonPrimary}`}
+        aria-disabled={isLoading}
+        aria-label={`${refetchLabel} ${accessibleName}`}
+        onClick={() => {
+          if (!isLoading) onRefetch(locationId);
+        }}
+      >
+        {refetchLabel}
+      </button>
+
+      <button
+        type="button"
+        className={CLASSES.button}
+        aria-label={`Remove ${accessibleName}`}
+        onClick={() => onRemove(locationId)}
+      >
+        Remove
+      </button>
+    </footer>
+  );
+}
+
+export function SavedLocationItem({ location, onRefetch, onRemove }: SavedLocationItemProps) {
+  const { id, name, region, country, latitude, longitude, units, status, error, weather } =
+    location;
 
   const titleText = formatLocationHeader(name, region, country);
   const coordinates = formatCoordinates(latitude, longitude);
   const isError = status === 'error';
   const errorMessage = isError ? error?.trim() || FALLBACK_ERROR : undefined;
+  const accessibleName = [name, region, country].filter(Boolean).join(', ');
 
   return (
     <article className={CLASSES.item} data-status={status}>
@@ -110,6 +154,13 @@ export function SavedLocationItem({ location }: SavedLocationItemProps) {
       </header>
 
       <Metrics weather={weather} units={units} error={errorMessage} />
+      <Actions
+        locationId={id}
+        accessibleName={accessibleName}
+        isLoading={status === 'loading'}
+        onRefetch={onRefetch}
+        onRemove={onRemove}
+      />
     </article>
   );
 }

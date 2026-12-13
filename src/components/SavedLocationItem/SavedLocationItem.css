@@ -127,6 +127,58 @@
   width: 100%;
 }
 
+.saved-location-item__actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-2);
+}
+
+.saved-location-item__button {
+  min-height: var(--action-card-height);
+  padding: 0 var(--space-1);
+  white-space: nowrap;
+  font-family: var(--font-mono);
+  font-size: var(--text-action);
+  letter-spacing: var(--tracking-action);
+  text-transform: uppercase;
+}
+
+.saved-location-item__button:disabled {
+  background-color: transparent;
+  color: var(--color-ink-muted);
+  border-style: dashed;
+  opacity: 1;
+}
+
+.saved-location-item__button[aria-disabled='true'] {
+  background-color: transparent;
+  color: var(--color-ink-muted);
+  border-style: dashed;
+  cursor: not-allowed;
+}
+
+@media (hover: hover) {
+  .saved-location-item__button--primary:hover:not([aria-disabled='true']) {
+    background-color: var(--color-bg-highlight);
+    color: var(--color-ink-primary);
+  }
+}
+
+.saved-location-item__button::before {
+  content: '[ ';
+  content: '[ ' / '';
+}
+
+.saved-location-item__button::after {
+  content: ' ]';
+  content: ' ]' / '';
+}
+
+.saved-location-item__button--primary {
+  background-color: var(--color-ink-primary);
+  color: var(--color-ink-inverse);
+}
+
 @media (max-width: 639px) {
   .saved-location-item__temp {
     font-size: var(--text-card-temp-mobile);

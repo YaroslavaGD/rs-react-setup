@@ -48,9 +48,16 @@ button {
     color var(--transition-fast);
 }
 
-button:hover:not(:disabled) {
+button:active:not(:disabled, [aria-disabled='true']) {
   background-color: var(--color-ink-primary);
   color: var(--color-ink-inverse);
+}
+
+@media (hover: hover) {
+  button:hover:not(:disabled, [aria-disabled='true']) {
+    background-color: var(--color-ink-primary);
+    color: var(--color-ink-inverse);
+  }
 }
 
 button:disabled {

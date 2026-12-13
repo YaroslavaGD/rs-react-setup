@@ -5,6 +5,8 @@ import './SavedLocations.css';
 
 interface SavedLocationProps {
   locations: SavedLocation[];
+  onRefetch: (id: string) => void;
+  onRemove: (id: string) => void;
 }
 
 const CLASSES = {
@@ -15,13 +17,13 @@ const CLASSES = {
   listItem: 'saved-locations__list-item',
 };
 
-export function SavedLocations({ locations }: SavedLocationProps) {
+export function SavedLocations({ locations, onRefetch, onRemove }: SavedLocationProps) {
   const headingId = useId();
   const isEmpty = locations.length === 0;
   return (
     <section className={CLASSES.locations} aria-labelledby={headingId}>
       <h2 id={headingId} className={CLASSES.heading}>
-        Saved locations
+        Saved locations // Registered Sectors ({locations.length})
       </h2>
 
       {isEmpty ? (
@@ -30,7 +32,7 @@ export function SavedLocations({ locations }: SavedLocationProps) {
         <ul className={CLASSES.list}>
           {locations.map((location) => (
             <li className={CLASSES.listItem} key={location.id}>
-              <SavedLocationItem location={location} />
+              <SavedLocationItem location={location} onRefetch={onRefetch} onRemove={onRemove} />
             </li>
           ))}
         </ul>
