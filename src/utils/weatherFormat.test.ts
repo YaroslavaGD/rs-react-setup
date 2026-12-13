@@ -6,6 +6,7 @@ import {
   formatTemperature,
   formatUpdatedTime,
   formatWindSpeed,
+  getWeatherCategory,
   getWeatherDescription,
   toDisplayTemperature,
 } from './weatherFormat';
@@ -124,6 +125,24 @@ describe('weatherFormat / time', () => {
       const fetchedAt = new Date(2026, 11, 31, 23, 50);
       const now = new Date(2027, 0, 1, 0, 10);
       expect(formatUpdatedTime(fetchedAt.getTime(), now.getTime())).toBe('31 Dec 2026, 23:50');
+    });
+  });
+});
+
+describe('weatherFormat / category', () => {
+  describe('getWeatherCategory', () => {
+    it('maps weather codes to categories', () => {
+      expect(getWeatherCategory(0)).toBe('sunny');
+      expect(getWeatherCategory(3)).toBe('cloudy');
+      expect(getWeatherCategory(48)).toBe('fog');
+      expect(getWeatherCategory(61)).toBe('rain');
+      expect(getWeatherCategory(66)).toBe('rain');
+      expect(getWeatherCategory(77)).toBe('snow');
+      expect(getWeatherCategory(99)).toBe('storm');
+    });
+
+    it('falls back to cloudy for unknown codes', () => {
+      expect(getWeatherCategory(999)).toBe('cloudy');
     });
   });
 });
