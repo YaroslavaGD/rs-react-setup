@@ -4,6 +4,7 @@ import {
   formatCoordinates,
   formatLocationHeader,
   formatTemperature,
+  formatUpdatedTime,
   formatWindSpeed,
   getWeatherDescription,
   toDisplayTemperature,
@@ -89,6 +90,40 @@ describe('weatherFormat / wind speed', () => {
       // 25 * 0.621371 = 15.534275 -> 16 mph
       expect(convertWindSpeed(25, 'imperial')).toBeCloseTo(15.534275, 5);
       expect(formatWindSpeed(25, 'imperial')).toBe('16 mph');
+    });
+  });
+});
+
+describe('weatherFormat / time', () => {
+  describe('formatUpdatedTime', () => {
+    it('shows only the time for a snapshot from the same calendar day', () => {
+      const fetchedAt = new Date(2026, 11, 9, 21, 40);
+      const now = new Date(2026, 11, 9, 23, 59);
+      expect(formatUpdatedTime(fetchedAt.getTime(), now.getTime())).toBe('21:40');
+    });
+
+    it('shows date and time after midnight, even if only 10 minutes passed', () => {
+      const fetchedAt = new Date(2026, 11, 8, 23, 55);
+      const now = new Date(2026, 11, 9, 0, 5);
+      expect(formatUpdatedTime(fetchedAt.getTime(), now.getTime())).toBe('8 Dec, 23:55');
+    });
+
+    it('shows date and time for the same day and month of another year', () => {
+      const fetchedAt = new Date(2025, 11, 8, 23, 55);
+      const now = new Date(2026, 11, 8, 23, 55);
+      expect(formatUpdatedTime(fetchedAt.getTime(), now.getTime())).toBe('8 Dec 2025, 23:55');
+    });
+
+    it('shows date and time for the same day number of another month', () => {
+      const fetchedAt = new Date(2026, 10, 8, 23, 55);
+      const now = new Date(2026, 11, 8, 23, 55);
+      expect(formatUpdatedTime(fetchedAt.getTime(), now.getTime())).toBe('8 Nov, 23:55');
+    });
+
+    it('shows the year when the year changed, even if only 20 minutes passed', () => {
+      const fetchedAt = new Date(2026, 11, 31, 23, 50);
+      const now = new Date(2027, 0, 1, 0, 10);
+      expect(formatUpdatedTime(fetchedAt.getTime(), now.getTime())).toBe('31 Dec 2026, 23:50');
     });
   });
 });

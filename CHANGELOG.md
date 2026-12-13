@@ -114,6 +114,8 @@
 - **Tests (edge cases):** Student added zero, negative temperatures and the -40 point. 10 tests pass; coverage is unchanged because the same lines were already run. Lint now warns that the outer `describe` callback exceeds 50 lines.
 - **Understanding (student's words):** Coverage did not grow because those lines, branches and functions were already run by earlier tests; the new checks add scenarios and edge values. They were still worth writing: high coverage does not guarantee reliability — code can be 100% covered and still have a bug with negative numbers, rounding or boundary values.
 - **Tests (wind):** Student added wind tests for both units and rounding in both directions, and split the tests into several top-level `describe` blocks, which cleared the lint warning. Chosen over `it.each` and separate files because the helpers are small and belong to one module, the cases have different logic and expectations so `it.each` would confuse, and separate files would be extra noise. 12 tests pass plus one empty `it` left as todo; coverage 100% on all metrics; lint, format and type check pass.
+- **Concepts explained:** None new.
+- **TODO:** Compare the code lookup with the Open-Meteo table; unit tests for the helpers; handle a missing `windSpeedKmh` in the component; run `pnpm format:fix`.
 
 ## 2026-12-10 — `SavedLocationItem`: weather metrics block
 
@@ -128,8 +130,16 @@
 - **Decision (stale mark, student's words):** `Cached` appears only on error, to avoid noise in the normal case: after a successful update the data is current, and a permanent mark could make the user think the weather is broken or outdated.
 - **Decision (time format, student's words):** Only `HH:MM` would mislead for yesterday's snapshot (`Cached · 21:15` looks like today). Short time is enough for today; for another day add the date or a calendar label (e.g. `Yesterday, 21:15` or `Dec 9, 21:15`); `<time dateTime>` keeps the full ISO timestamp. Not implemented yet.
 - **Implemented (later):** `formatUpdatedTime(fetchedAt, now = Date.now())` compares calendar dates: time only for the same day, otherwise `<month> <day>, <time>`. Tests, lint and type check pass; the format check fails on `weatherFormat.ts`; the new function's other-day branch has no test, and the output depends on the machine locale (`[]`).
-- **Concepts explained:** None new.
-- **TODO:** Confirm and justify both choices; OFFLINE marker from the status design; loading indicator; Refetch/Remove buttons.
+- **Concepts explained:** Narrowing through a `const` condition; `<time dateTime>` next to the readable text.
+- **TODO:** OFFLINE marker from the status design; loading indicator; Refetch/Remove buttons; tests for `SavedLocationItem`.
 
-- **Concepts explained:** None new.
-- **TODO:** Compare the code lookup with the Open-Meteo table; unit tests for the helpers; handle a missing `windSpeedKmh` in the component; run `pnpm format:fix`.
+## 2026-12-13 — `formatUpdatedTime`: locale, time in tests, year
+
+- **Did:** Student switched the formatting to a fixed `en-GB` locale and added the year when it differs from the current year. Five tests with local-time dates passed as numbers via `getTime()`: same day, after midnight (10 minutes apart), same day and month of another year, same day number of another month, and a year change 20 minutes apart. A mock card `hamburg-stale-two-days` (snapshot 48 hours old) was checked in the browser: `Cached · 11 Dec, 16:04` with the error below. 17 tests, lint, format and type check pass.
+- **Options considered:** Time in tests: pass `now` as a parameter, or replace the clock with fake timers (`vi.setSystemTime`). Locale: fixed in the function, a parameter, or the machine locale with locale-independent assertions (`/options`; checked that `[]` localises month names, order and the 12/24-hour clock).
+- **Decision & justification (time in tests, student's words):** Since `now` can be passed in, there is no need to replace the clock; the test passes its own `now` built from `new Date(...)` in local time.
+- **Decision & justification (locale, student's words):** Set the locale inside the function, British (`en-GB`), because the interface is in English.
+- **Decision & justification (year, student's words):** Show the year whenever it differs from the current year. The rule is unambiguous and needs no extra threshold with separate tests. Without the year, a snapshot from a year ago would look recent, and the user could take old weather for fresh. Noted: with this rule a snapshot from 31 Dec 23:50 seen on 1 Jan 00:10 also shows the year; a test covers it.
+- **Concepts explained:** Controlling time in tests: passing `now` as a parameter vs fake timers; local `new Date(y, m, d, h, min)` vs a UTC string with `Z`; the machine locale changes names, order and clock format; coverage does not prove the other-day branch is asserted.
+- **Skills used:** /explain, /options
+- **TODO:** Look at the card with an old snapshot from the user's side (the `Cached` mark is small; whether it needs a stronger visual distinction is the student's call); tests for `SavedLocationItem`.
