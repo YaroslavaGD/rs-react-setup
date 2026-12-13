@@ -1,5 +1,6 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import type { SavedLocation } from '../../types/weather';
 import { SavedLocations } from './SavedLocations';
 
@@ -39,7 +40,7 @@ const baseLocations: SavedLocation[] = [
 
 describe('SavedLocations', () => {
   it('renders empty state and hides list when locations array is empty', () => {
-    render(<SavedLocations locations={[]} />);
+    render(<SavedLocations locations={[]} onRefetch={vi.fn()} onRemove={vi.fn()} />);
 
     expect(
       screen.getByRole('heading', { name: /saved locations/iu, level: 2 }),
@@ -51,7 +52,7 @@ describe('SavedLocations', () => {
   });
 
   it('renders a list for each saved location', () => {
-    render(<SavedLocations locations={baseLocations} />);
+    render(<SavedLocations locations={baseLocations} onRefetch={vi.fn()} onRemove={vi.fn()} />);
 
     const items = screen.getAllByRole('listitem');
     expect(items).toHaveLength(2);
@@ -61,5 +62,17 @@ describe('SavedLocations', () => {
     expect(
       screen.queryByText(/no saved locations yet\. add a sector to track weather\./iu),
     ).not.toBeInTheDocument();
+  });
+
+  it('passes the location id to the callbacks of the matching card', async () => {
+    const onRefetch = vi.fn();
+    const onRemove = vi.fn();
+    render(<SavedLocations locations={baseLocations} onRefetch={onRefetch} onRemove={onRemove} />);
+
+    await userEvent.click(screen.getByRole('button', { name: /remove tokyo/iu }));
+    await userEvent.click(screen.getByRole('button', { name: /refetch berlin/iu }));
+
+    expect(onRemove).toHaveBeenCalledWith('tokyo-2');
+    expect(onRefetch).toHaveBeenCalledWith('berlin-1');
   });
 });
