@@ -119,6 +119,13 @@
   color: var(--color-ink-muted);
 }
 
+.saved-location-item__meta {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--gap-section);
+  row-gap: var(--gap-stack-tight);
+}
+
 .saved-location-item__error {
   margin: 0;
   padding: var(--inset-alert);

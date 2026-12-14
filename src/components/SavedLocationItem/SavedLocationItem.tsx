@@ -26,6 +26,7 @@ const CLASSES = {
   wind: 'saved-location-item__wind',
   description: 'saved-location-item__description',
   stale: 'saved-location-item__stale tabular-nums',
+  meta: 'saved-location-item__meta',
   error: 'saved-location-item__error',
   srOnly: 'sr-only',
   actions: 'saved-location-item__actions',
@@ -79,23 +80,21 @@ function Metrics({ weather, units, error }: MetricsProps) {
 
         {description && <span className={CLASSES.description}>{description}</span>}
 
-        {weather?.windSpeedKmh !== undefined && (
-          <span className={CLASSES.wind}>{formatWindSpeed(weather.windSpeedKmh, units)}</span>
-        )}
+        {(weather?.windSpeedKmh !== undefined || isStale) && (
+          <div className={CLASSES.meta}>
+            {weather?.windSpeedKmh !== undefined && (
+              <span className={CLASSES.wind}>{formatWindSpeed(weather.windSpeedKmh, units)}</span>
+            )}
 
-        {weather && isStale && (
-          <span className={CLASSES.stale}>
-            Cached ·{' '}
-            <time dateTime={new Date(weather.fetchedAt).toISOString()}>
-              {formatUpdatedTime(weather.fetchedAt)}
-            </time>
-          </span>
-        )}
-
-        {error && (
-          <p className={CLASSES.error} role="alert">
-            {error}
-          </p>
+            {weather && isStale && (
+              <span className={CLASSES.stale}>
+                Cached ·{' '}
+                <time dateTime={new Date(weather.fetchedAt).toISOString()}>
+                  {formatUpdatedTime(weather.fetchedAt)}
+                </time>
+              </span>
+            )}
+          </div>
         )}
       </div>
     </div>
@@ -158,6 +157,11 @@ export function SavedLocationItem({ location, onRefetch, onRemove }: SavedLocati
       </header>
 
       <Metrics weather={weather} units={units} error={errorMessage} />
+      {error && (
+        <p className={CLASSES.error} role="alert">
+          {errorMessage}
+        </p>
+      )}
       <Actions
         locationId={id}
         accessibleName={accessibleName}
