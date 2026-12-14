@@ -19,6 +19,8 @@ const newYork: SavedLocation = {
   status: 'idle',
 };
 
+const weather = { tempC: 9, code: 65, fetchedAt: 1700000000000 };
+
 describe('savedLocationsReducer / added and removed', () => {
   it('adds a location', () => {
     const state = [paris];
@@ -50,6 +52,49 @@ describe('savedLocationsReducer / added and removed', () => {
   it('ignores an unknown id on remove', () => {
     const state = [paris];
     const next = savedLocationsReducer(state, { type: 'removed', id: 'missing' });
+
+    expect(next).toBe(state);
+  });
+});
+
+describe('savedLocationsReducer / fetch lifecycle', () => {
+  it('refetchStarted sets loading, keeps the old weather and clears the error', () => {
+    const failed: SavedLocation = { ...paris, status: 'error', error: 'Network timeout', weather };
+
+    const next = savedLocationsReducer([failed, newYork], { type: 'refetchStarted', id: paris.id });
+
+    expect(next[0]).toEqual({ ...paris, status: 'loading', weather });
+    expect(next[1]).toBe(newYork);
+  });
+
+  it('fetchSucceeded stores the weather and clears the error', () => {
+    const loading: SavedLocation = { ...paris, status: 'loading', error: 'old error' };
+
+    const next = savedLocationsReducer([loading], {
+      type: 'fetchSucceeded',
+      id: paris.id,
+      weather,
+    });
+
+    expect(next[0]).toEqual({ ...paris, status: 'success', weather });
+  });
+
+  it('fetchFailed keeps the old weather and stores the error', () => {
+    const loading: SavedLocation = { ...paris, status: 'loading', weather };
+
+    const next = savedLocationsReducer([loading], {
+      type: 'fetchFailed',
+      id: paris.id,
+      error: 'Network timeout',
+    });
+
+    expect(next[0]).toEqual({ ...paris, status: 'error', error: 'Network timeout', weather });
+  });
+
+  it('ignores events for the removed location while loading', () => {
+    const state = [newYork];
+
+    const next = savedLocationsReducer(state, { type: 'fetchSucceeded', id: paris.id, weather });
 
     expect(next).toBe(state);
   });
