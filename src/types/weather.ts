@@ -24,3 +24,8 @@ export interface SavedLocation {
 export type WeatherCategory = 'sunny' | 'cloudy' | 'fog' | 'rain' | 'snow' | 'storm';
 
 export type BrickKind = WeatherCategory | 'offline';
+
+export type SearchedLocation = Pick<
+  SavedLocation,
+  'id' | 'name' | 'region' | 'country' | 'latitude' | 'longitude'
+>;
