@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { searchLocations } from './weather';
+import { fetchCurrentWeather, searchLocations } from './weather';
 
 function mockFetch(body: unknown, status = 200) {
   const fetchMock = vi.fn().mockResolvedValue(new Response(JSON.stringify(body), { status }));
@@ -100,5 +100,36 @@ describe('searchLocations / errors', () => {
     vi.stubGlobal('fetch', vi.fn().mockRejectedValue(abortError));
 
     await expect(searchLocations('Paris', controller.signal)).rejects.toBe(abortError);
+  });
+});
+
+describe('fetchCurrentWeather / result', () => {
+  it('returns the weather in correct format and stamps the time of the answer', async () => {
+    vi.spyOn(Date, 'now').mockReturnValue(1700000000000);
+
+    mockFetch({
+      current: {
+        temperature_2m: 5.8,
+        weather_code: 61,
+        wind_speed_10m: 19.5,
+      },
+    });
+
+    const weather = await fetchCurrentWeather(48.85, 2.35);
+
+    expect(weather).toEqual({
+      tempC: 5.8,
+      code: 61,
+      windSpeedKmh: 19.5,
+      fetchedAt: 1700000000000,
+    });
+  });
+
+  it('leaves the wind speed empty when the service does not send it', async () => {
+    mockFetch({ current: { temperature_2m: 5.8, weather_code: 61 } });
+
+    const weather = await fetchCurrentWeather(48.85, 2.35);
+
+    expect(weather.windSpeedKmh).toBeUndefined();
   });
 });
