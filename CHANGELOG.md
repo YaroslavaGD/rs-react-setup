@@ -199,3 +199,23 @@
 - **Decision & justification:** Not given yet — why `Awaiting reading` for `idle` and `loading` without a snapshot, why the marker is a text label and not only a picture.
 - **Concepts explained:** None new.
 - **TODO:** Tests for `BrickIcon` and for the card states (`Offline`, `Awaiting reading`, stale); `isStale` is now computed twice (card and `Metrics`); the guard branch in the Refetch handler is still untested; commit.
+
+## 2026-12-14 — Planning: order of the remaining work
+
+- **Did:** No code. Student mapped the remaining work against the points in `docs/TASK.md` and chose the order.
+- **Options considered:** Order by points and by dependencies (search and fetch feed the list; the reducer ties search, list and buttons; `useLocalStorage` depends on the state shape; the Error Boundary is independent). Reading: `docs/TASK.md`.
+- **Decision & justification (student's words):** Next step is the reducer of the saved-locations list: it is a pure function without UI, the decision for it is already made, and search, buttons, `useEffect` and `useLocalStorage` rely on it, so until the state shape and events exist the rest cannot start. Planned events: `added`, `removed`, `refetchStarted`, `fetchSucceeded`, `fetchFailed`, maybe `unitsChanged`. Order: 1 reducer; 2 `weather.ts` fetch layer with tests on mocked `fetch`; 3 `SearchBar` (field, units, loading, error) and the effect that handles `loading`; 4 `useLocalStorage`; 5 Error Boundary and the test-error button `[ DROP BRICK ]`. Deploy right after step 3. Step 3 is the riskiest (cancelling stale responses, no duplicate requests), so it should not be postponed after step 1.
+- **Concepts explained:** None new.
+- **Skills used:** None.
+- **TODO:** Error Boundary placement is still deferred and must be decided before step 5; units per card or global; where the reducer file lives; who provides `fetchedAt` (the action, not the reducer, since the reducer must stay pure).
+
+## 2026-12-14 — Reducer of the saved-locations list (first events)
+
+- **Did:** Student added `src/state/SavedLocationsReducer.ts` with the action type `SavedLocationsAction` and a pure reducer for `added` (ignored when a location with the same `id` already exists, the same state is returned) and `removed` (filter by `id`); `App.tsx` now uses `useReducer` with the mock list as initial state, and Remove dispatches `removed`. Refetch is still a placeholder. The reducer has no tests yet.
+- **Options considered:** Decided earlier (`useReducer`, event list and order in the planning entries).
+- **Decision & justification:** As logged earlier; duplicates are ignored by `id`.
+- **Concepts explained:** None new.
+- **Done (later):** Student renamed the function to `savedLocationsReducer` and wrote four tests in `savedLocationsReducer.test.ts` (add, duplicate `id`, remove, unknown `id` on remove; the first also checks that the input array is unchanged). One test fails: the remove test compares the result with a single object instead of an array. Lint and type check pass; the format check fails on the test file.
+- **Done (fixes):** Student fixed the remove assertion (an array is expected) and replaced the duplicate test with a stronger one: an `added` event with an existing `id` but different fields returns the very same state (`toBe`) and keeps the old values. Explained: `toBe` compares the reference (`Object.is`), `toEqual` compares content. 27 tests, lint and type check pass; the format check still fails on the test file.
+- **Decision (student's words):** `removed` with an unknown `id` must return the same state, so that nothing is re-rendered without a reason. Rewritten: the result is compared by length and the old array is returned when nothing was removed; the test now uses `toBe(state)`. Lint warns about a declaration inside a `case` block.
+- **TODO:** Wrap the `removed` case in a block (lint) and format the test file; the other events (`refetchStarted`, `fetchSucceeded`, `fetchFailed`, maybe `unitsChanged`) with tests first; formatter.
