@@ -68,3 +68,37 @@ describe('searchLocations / request', () => {
     expect(url.searchParams.get('language')).toBe('en');
   });
 });
+
+describe('searchLocations / errors', () => {
+  it('shows a custom message when the server answers with an error status', async () => {
+    mockFetch({}, 500);
+
+    await expect(searchLocations('Paris')).rejects.toThrow('Weather service error (HTTP 500).');
+  });
+
+  it('shows a custom message when the network is down', async () => {
+    vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new TypeError('Failed to fetch')));
+
+    await expect(searchLocations('Paris')).rejects.toThrow(
+      'Network error. Check your connection and try again.',
+    );
+  });
+
+  it('shows a custom message when the answer is not valid JSON', async () => {
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(new Response('<html>oops</html>')));
+
+    await expect(searchLocations('Paris')).rejects.toThrow(
+      'Unexpected response from the weather service.',
+    );
+  });
+
+  it('keeps the original error of a cancelled request', async () => {
+    const controller = new AbortController();
+    controller.abort();
+
+    const abortError = new DOMException('The operation was aborted.', 'AbortError');
+    vi.stubGlobal('fetch', vi.fn().mockRejectedValue(abortError));
+
+    await expect(searchLocations('Paris', controller.signal)).rejects.toBe(abortError);
+  });
+});
