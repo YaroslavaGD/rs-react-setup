@@ -191,3 +191,11 @@
 - **Concepts explained:** None new.
 - **Done (later):** Student moved the `.brick-icon` styles next to the component and ran the formatter.
 - **TODO:** Tests for `getBrickKind` (all four situations) and for `BrickIcon` (picture chosen per kind).
+
+## 2026-12-14 — Offline label and `getBrickKind` tests
+
+- **Did:** Student added tests for `getBrickKind` (snapshot present with success and error, error without snapshot, `idle` and `loading` without snapshot) and changed `Metrics` so the description line is always shown: the weather description when there is a snapshot, `Offline` (own modifier class) for an error without a snapshot, `Awaiting reading` otherwise. Also added `data-stale` on the card. 23 tests, lint, format and type check pass; coverage 100% statements, 98.38% branches; `BrickIcon` and the new labels have no tests yet.
+- **Options considered:** Not presented; this comes from the student's earlier status design (an OFFLINE marker).
+- **Decision & justification:** Not given yet — why `Awaiting reading` for `idle` and `loading` without a snapshot, why the marker is a text label and not only a picture.
+- **Concepts explained:** None new.
+- **TODO:** Tests for `BrickIcon` and for the card states (`Offline`, `Awaiting reading`, stale); `isStale` is now computed twice (card and `Metrics`); the guard branch in the Refetch handler is still untested; commit.

@@ -1,4 +1,4 @@
-import type { SavedLocation, Units, WeatherSnapshot } from '../../types/weather';
+import type { SavedLocation, Status, Units, WeatherSnapshot } from '../../types/weather';
 import {
   formatCoordinates,
   formatLocationHeader,
@@ -25,6 +25,7 @@ const CLASSES = {
   temperatureEmpty: 'saved-location-item__temp saved-location-item__temp--empty',
   wind: 'saved-location-item__wind',
   description: 'saved-location-item__description',
+  descriptionOffline: 'saved-location-item__description--offline',
   stale: 'saved-location-item__stale tabular-nums',
   meta: 'saved-location-item__meta',
   error: 'saved-location-item__error',
@@ -59,11 +60,14 @@ function Heading({ titleText, coordinates }: HeadingProps) {
 interface MetricsProps {
   weather?: WeatherSnapshot;
   units: Units;
+  status: Status;
   error?: string;
 }
 
-function Metrics({ weather, units, error }: MetricsProps) {
-  const description = weather ? getWeatherDescription(weather.code) : undefined;
+function Metrics({ weather, units, status, error }: MetricsProps) {
+  const emptyLabel = status === 'error' ? 'Offline' : 'Awaiting reading';
+  const label = weather ? getWeatherDescription(weather.code) : emptyLabel;
+  const isOffline = !weather && status === 'error';
   const isStale = Boolean(weather && error);
 
   return (
@@ -78,7 +82,13 @@ function Metrics({ weather, units, error }: MetricsProps) {
           </span>
         )}
 
-        {description && <span className={CLASSES.description}>{description}</span>}
+        <span
+          className={
+            isOffline ? `${CLASSES.description} ${CLASSES.descriptionOffline}` : CLASSES.description
+          }
+        >
+          {label}
+        </span>
 
         {(weather?.windSpeedKmh !== undefined || isStale) && (
           <div className={CLASSES.meta}>
@@ -147,16 +157,21 @@ export function SavedLocationItem({ location, onRefetch, onRemove }: SavedLocati
   const isError = status === 'error';
   const errorMessage = isError ? error?.trim() || FALLBACK_ERROR : undefined;
   const accessibleName = [name, region, country].filter(Boolean).join(', ');
+  const isStale = Boolean(weather && errorMessage);
 
   return (
-    <article className={CLASSES.item} data-status={status}>
+    <article
+      className={CLASSES.item}
+      data-status={status}
+      data-stale={isStale ? 'true' : undefined}
+    >
       <BrickIcon kind={getBrickKind(weather, status)} />
 
       <header className={CLASSES.header}>
         <Heading titleText={titleText} coordinates={coordinates} />
       </header>
 
-      <Metrics weather={weather} units={units} error={errorMessage} />
+      <Metrics weather={weather} units={units} status={status} error={errorMessage} />
       {error && (
         <p className={CLASSES.error} role="alert">
           {errorMessage}

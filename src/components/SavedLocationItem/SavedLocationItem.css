@@ -112,6 +112,15 @@
   content: ' ]' / '';
 }
 
+.saved-location-item__description--offline {
+  border-style: dashed;
+  color: var(--color-ink-muted);
+}
+
+.saved-location-item[data-stale] .brick-icon {
+  opacity: 0.6;
+}
+
 .saved-location-item__stale {
   font-family: var(--font-mono);
   font-size: var(--text-meta);
