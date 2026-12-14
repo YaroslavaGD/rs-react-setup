@@ -6,6 +6,7 @@ import {
   formatTemperature,
   formatUpdatedTime,
   formatWindSpeed,
+  getBrickKind,
   getWeatherCategory,
   getWeatherDescription,
   toDisplayTemperature,
@@ -144,5 +145,22 @@ describe('weatherFormat / category', () => {
     it('falls back to cloudy for unknown codes', () => {
       expect(getWeatherCategory(999)).toBe('cloudy');
     });
+  });
+});
+
+describe('weatherFormat / brick kind', () => {
+  it('uses weather category when weather exists, even with an error', () => {
+    const weather = { tempC: 5, code: 61, fetchedAt: 0 };
+    expect(getBrickKind(weather, 'success')).toBe('rain');
+    expect(getBrickKind(weather, 'error')).toBe('rain');
+  });
+
+  it('is offline only for an error without weather', () => {
+    expect(getBrickKind(undefined, 'error')).toBe('offline');
+  });
+
+  it('falls back to cloudy without weather and without an error', () => {
+    expect(getBrickKind(undefined, 'idle')).toBe('cloudy');
+    expect(getBrickKind(undefined, 'loading')).toBe('cloudy');
   });
 });
