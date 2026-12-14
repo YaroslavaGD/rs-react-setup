@@ -5,8 +5,10 @@ import {
   formatTemperature,
   formatUpdatedTime,
   formatWindSpeed,
+  getBrickKind,
   getWeatherDescription,
 } from '../../utils/weatherFormat';
+import { BrickIcon } from '../BrickIcon/BrickIcon';
 import './SavedLocationItem.css';
 
 const CLASSES = {
@@ -149,6 +151,8 @@ export function SavedLocationItem({ location, onRefetch, onRemove }: SavedLocati
 
   return (
     <article className={CLASSES.item} data-status={status}>
+      <BrickIcon kind={getBrickKind(weather, status)} />
+
       <header className={CLASSES.header}>
         <Heading titleText={titleText} coordinates={coordinates} />
       </header>

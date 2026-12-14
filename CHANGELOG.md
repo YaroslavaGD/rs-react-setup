@@ -174,3 +174,20 @@
 - **Concepts explained:** None new.
 - **Done (later):** Student fixed the test props (`vi.fn()`), replaced the placeholder functions in `App.tsx` with a named `noop`, and added a test in `SavedLocations` that clicking Remove on one card and Refetch on another calls the callbacks with the matching ids. 20 tests, lint and type check pass; format check fails on `App.tsx`; coverage 100% statements, 97.87% branches (the `isLoading` guard in the Refetch click handler has no test).
 - **TODO:** Tests in a separate `SavedLocationItem` test file: while loading Refetch is named `Refetching`, has `aria-disabled` and does not call the callback; Remove stays active; real handlers come with the reducer.
+
+## 2026-12-13 — Planning: weather pictures (`BrickIcon`)
+
+- **Did:** No code yet. Student plans a visual component `BrickIcon` that shows one of six SVG pictures by weather category.
+- **Options considered:** SVG as an imported file used through `<img>`, as an inline React component, or as a sprite with `<use>`. Criteria: whether the picture must be recoloured from CSS, how to check in a test that the right picture is chosen, how much code each option adds. Reading: the Vite documentation on static assets.
+- **Decision & justification:** Import each SVG as a file (`import cloudy from '…/cloudy.svg'`) and render it with `<img>`. Reason (student's words): the pictures do not need to be recoloured from CSS. Decorative picture: `alt=""`, because the meaning is already in the text description (student's words).
+- **Concepts explained:** None new.
+- **TODO:** What the component takes (`category` or `code`); what is drawn for an unknown category; where the folder lives; a test that each category maps to its picture.
+
+## 2026-12-14 — `BrickIcon` and the picture kind
+
+- **Did:** Student added `BrickIcon` (`<img alt="" data-brick={kind}>`, file imports collected in a `Record<BrickKind, string>`), seven SVG files in `src/assets/bricks/` (six categories plus `offline`), the type `BrickKind = WeatherCategory | 'offline'`, `getBrickKind(weather, status)` in `utils/weatherFormat.ts`, and placed the icon in the top corner of `SavedLocationItem`. Two mocks got other weather codes (71, 95) to show different pictures. 20 tests, lint and type check pass; the format check fails on three files; `getBrickKind` and `BrickIcon` have no tests.
+- **Options considered:** Decided in the previous planning entry (files through `<img>`, decorative `alt=""`).
+- **Decision & justification:** Rule in the code: with a snapshot, show the category of its code (also when the card is in `error` or `loading`); without a snapshot, `offline` for `error` and the neutral `cloudy` otherwise. Reason (student's words): a stale snapshot is already marked with `Cached` and the time, so the user understands the value is old; `cloudy` is a deliberately neutral brick drawn to fit anywhere, it does not claim a specific weather.
+- **Concepts explained:** None new.
+- **Done (later):** Student moved the `.brick-icon` styles next to the component and ran the formatter.
+- **TODO:** Tests for `getBrickKind` (all four situations) and for `BrickIcon` (picture chosen per kind).

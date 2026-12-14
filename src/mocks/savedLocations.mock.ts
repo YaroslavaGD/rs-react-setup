@@ -12,7 +12,7 @@ export const MOCK_SAVED_LOCATIONS: SavedLocation[] = [
     status: 'success',
     weather: {
       tempC: 14,
-      code: 3,
+      code: 71,
       windSpeedKmh: 12,
       fetchedAt: 1765290600000,
     },
@@ -43,7 +43,7 @@ export const MOCK_SAVED_LOCATIONS: SavedLocation[] = [
     status: 'loading',
     weather: {
       tempC: 9,
-      code: 61,
+      code: 95,
       windSpeedKmh: 18,
       fetchedAt: 1765289700000,
     },

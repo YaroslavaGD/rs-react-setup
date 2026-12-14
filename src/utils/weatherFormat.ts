@@ -1,4 +1,4 @@
-import type { Units, WeatherCategory } from '../types/weather';
+import type { BrickKind, Status, Units, WeatherCategory, WeatherSnapshot } from '../types/weather';
 
 const WEATHER_CODE_DESCRIPTIONS: Record<number, string> = {
   0: 'Clear sky',
@@ -134,4 +134,10 @@ const WEATHER_CATEGORY_BY_CODE: Record<number, WeatherCategory> = {
 
 export function getWeatherCategory(code: number): WeatherCategory {
   return WEATHER_CATEGORY_BY_CODE[code] ?? 'cloudy';
+}
+
+export function getBrickKind(weather: WeatherSnapshot | undefined, status: Status): BrickKind {
+  if (weather) return getWeatherCategory(weather.code);
+
+  return status === 'error' ? 'offline' : 'cloudy';
 }

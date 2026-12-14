@@ -1,4 +1,5 @@
 .saved-location-item {
+  position: relative;
   display: flex;
   flex-direction: column;
   width: 100%;
@@ -20,6 +21,7 @@
   align-items: flex-start;
   gap: var(--gap-stack);
   min-height: 36px;
+  padding-inline-end: calc(var(--icon-size) * 0.6);
 }
 
 .saved-location-item__place {
@@ -41,6 +43,7 @@
   display: -webkit-box;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
+  line-clamp: 2;
   overflow: hidden;
 }
 

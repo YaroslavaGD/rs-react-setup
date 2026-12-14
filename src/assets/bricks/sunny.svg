@@ -1,0 +1,30 @@
+<?xml version="1.0" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 20010904//EN" "http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd">
+<!-- Created using Krita: https://krita.org -->
+<svg xmlns="http://www.w3.org/2000/svg" 
+    xmlns:xlink="http://www.w3.org/1999/xlink"
+    xmlns:krita="http://krita.org/namespaces/svg/krita"
+    xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+    width="184.32pt"
+    height="184.32pt"
+    viewBox="0 0 184.32 184.32">
+<defs/>
+<g id="group0" transform="translate(42.4054631073372, -28.0664935855195)" fill="none">
+  <path id="shape0" transform="translate(0, 144.81239818967)" fill="#342f29" fill-rule="evenodd" stroke-opacity="0" stroke="#000000" stroke-width="0" stroke-linecap="square" stroke-linejoin="bevel" d="M0 44.1505L35.4251 61.7759L92.6638 17.9743L56.8896 0L0 44.1505" sodipodi:nodetypes="ccccc"/>
+  <g id="group01" transform="translate(0.214180427029703, 0)" fill="none">
+   <g id="group011" transform="translate(0, 87.5241529741651)" fill="none">
+    <rect id="shape01" transform="matrix(0.793353340291235 -0.608761429008721 0.999689926773068 0.493383353586579 -7.105427357601e-15 43.8308228886279)" fill="#c2b299" stroke-opacity="0" stroke="#000000" stroke-width="0" stroke-linecap="square" stroke-linejoin="bevel" width="72" height="36"/>
+    <rect id="shape011" transform="matrix(0.793353340291235 -0.608761429008721 0.999689926773068 0.493383353586579 15.647545711441 42.4585174805267)" fill="#342f27" stroke-opacity="0" stroke="#000000" stroke-width="0" stroke-linecap="square" stroke-linejoin="bevel" width="18.0586476195335" height="18.0586476195335"/>
+    <rect id="shape0111" transform="matrix(0.793353340291235 -0.608761429008721 0.999689926773068 0.493383353586579 44.1556871022586 20.5464893609482)" fill="#342f27" stroke-opacity="0" stroke="#000000" stroke-width="0" stroke-linecap="square" stroke-linejoin="bevel" width="18.0586476195335" height="18.0586476195335"/>
+    <rect id="shape02" transform="matrix(0.862503909526506 0.424272690155741 0 1 0.0348993227785499 43.883226131339)" fill="#6f6556" stroke-opacity="0" stroke="#000000" stroke-width="0" stroke-linecap="square" stroke-linejoin="bevel" width="41.6345938880605" height="25.2"/>
+    <rect id="shape1" transform="matrix(0.667990644532924 -0.50913580493772 -0.00339893087026418 0.667996024976389 35.8292729855265 61.4471348142291)" fill="#524a3f" fill-rule="evenodd" stroke-opacity="0" stroke="#000000" stroke-width="0" stroke-linecap="square" stroke-linejoin="bevel" width="85.9074183467646" height="38.16"/>
+   </g>
+   <g id="group02" transform="translate(34.123702622705, 0)" fill="none">
+    <path id="shape03" transform="translate(11.2806505332428, 0)" fill="none" stroke="#524a3f" stroke-width="2.4" stroke-linecap="square" stroke-linejoin="miter" stroke-miterlimit="2" d="M2.84217e-14 116.685L0 0" sodipodi:nodetypes="cc"/>
+    <path id="shape012" transform="translate(0, 110.220078114663)" fill="none" stroke="#524a3f" stroke-width="2.4" stroke-linecap="square" stroke-linejoin="miter" stroke-miterlimit="2" d="M0 11.9628L15.808 0" sodipodi:nodetypes="cc"/>
+    <path id="shape021" transform="translate(2.85234616683189, 111.933492697585)" fill="none" stroke="#524a3f" stroke-width="2.4" stroke-linecap="square" stroke-linejoin="miter" stroke-miterlimit="2" d="M0 11.9628L15.808 0" sodipodi:nodetypes="cc"/>
+    <path id="shape031" transform="translate(6.0280115839104, 113.53913419709)" fill="none" stroke="#524a3f" stroke-width="2.4" stroke-linecap="square" stroke-linejoin="miter" stroke-miterlimit="2" d="M0 11.9628C0 11.9628 5.26933 7.9752 15.808 0" sodipodi:nodetypes="cc"/>
+   </g>
+  </g>
+ </g>
+</svg>
