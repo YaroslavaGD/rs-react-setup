@@ -133,3 +133,47 @@ describe('fetchCurrentWeather / result', () => {
     expect(weather.windSpeedKmh).toBeUndefined();
   });
 });
+
+describe('fetchCurrentWeather / request', () => {
+  it('asks for the given coordinates in metric units', async () => {
+    const fetchMock = mockFetch({ current: { temperature_2m: 1, weather_code: 0 } });
+
+    await fetchCurrentWeather(48.85, 2.35);
+
+    const url = new URL(String(fetchMock.mock.calls[0][0]));
+    expect(`${url.origin}${url.pathname}`).toBe('https://api.open-meteo.com/v1/forecast');
+    expect(url.searchParams.get('latitude')).toBe('48.85');
+    expect(url.searchParams.get('longitude')).toBe('2.35');
+    expect(url.searchParams.get('temperature_unit')).toBe('celsius');
+    expect(url.searchParams.get('wind_speed_unit')).toBe('kmh');
+  });
+});
+
+describe('fetchCurrentWeather / errors', () => {
+  it('shows a message when the server answers with an error status', async () => {
+    mockFetch({}, 503);
+
+    await expect(fetchCurrentWeather(48.85, 2.35)).rejects.toThrow(
+      'Weather service error (HTTP 503).',
+    );
+  });
+
+  it.each([
+    { field: 'temperature', current: { weather_code: 61 } },
+    { field: 'weather code', current: { temperature_2m: 5.8 } },
+  ])('shows a message when the $field is missing', async ({ current }) => {
+    mockFetch({ current });
+
+    await expect(fetchCurrentWeather(48.85, 2.35)).rejects.toThrow(
+      'Unexpected response from the weather service.',
+    );
+  });
+
+  it('shows a message when there is no current block at all', async () => {
+    mockFetch({});
+
+    await expect(fetchCurrentWeather(48.85, 2.35)).rejects.toThrow(
+      'Unexpected response from the weather service.',
+    );
+  });
+});
