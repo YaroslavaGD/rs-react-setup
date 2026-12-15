@@ -52,5 +52,5 @@ export function useLocationSearch() {
     return () => controller.abort();
   }, [request]);
 
-  return { search, ...state, units: request?.units };
+  return { search, ...state, units: request?.units, query: request?.query };
 }

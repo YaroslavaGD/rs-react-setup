@@ -24,5 +24,11 @@ export function useCurrentResult() {
     });
   }
 
-  return { selected, select, clear };
+  function retry() {
+    if (selected) {
+      dispatch({ type: 'refetchStarted', id: selected.id });
+    }
+  }
+
+  return { selected, select, clear, retry };
 }

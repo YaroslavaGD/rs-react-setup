@@ -5,17 +5,41 @@ import { savedLocationsReducer } from './state/savedLocationsReducer';
 import { SearchBar } from './components/SearchBar/SearchBar';
 import { useLocationSearch } from './hooks/useLocationSearch';
 import { SearchedLocationsList } from './components/SearchedLocationsList/SearchedLocationsList';
+import { useCurrentResult } from './hooks/useCurrentResult';
+import { CurrentResult } from './components/CurrentResult/CurrentResutl';
+import type { SavedLocation, Units } from './types/weather';
 export function App() {
   const [locations, dispatch] = useReducer(savedLocationsReducer, MOCK_SAVED_LOCATIONS);
-  const { search, status, error, searchedLocations } = useLocationSearch();
+  const { search, status, error, searchedLocations, units, query } = useLocationSearch();
+  const { selected, select, clear, retry } = useCurrentResult();
+
+  const isEmpty = status === 'success' && searchedLocations.length === 0;
+
+  function handleSearch(nextQuery: string, nextUnits: Units) {
+    clear();
+    search(nextQuery, nextUnits);
+  }
+
+  function handleSave(location: SavedLocation) {
+    dispatch({ type: 'added', location });
+    clear();
+  }
+
   return (
     <main className="app-shell">
-      <h1>Weather Dashboard — start here</h1>
-      <SearchBar onSearch={search} isSearching={status === 'loading'} error={error} />
+      <h1>Weather Dashboard</h1>
+      <SearchBar onSearch={handleSearch} isSearching={status === 'loading'} error={error} />
+      {isEmpty && <output>No places found for “{query}”. Check the spelling.</output>}
+
       <SearchedLocationsList
         searchedLocations={searchedLocations}
-        onSelect={(place) => console.info(place)}
+        onSelect={(place) => select(place, units ?? 'metric')}
       />
+
+      {selected && (
+        <CurrentResult location={selected} onSave={handleSave} onRetry={retry} onDismiss={clear} />
+      )}
+
       <SavedLocations locations={locations} dispatch={dispatch} />
     </main>
   );
