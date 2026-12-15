@@ -346,3 +346,31 @@
 - **Did:** Student wrote `SearchedLocationsList` (`src/components/SearchedLocationsList/SearchedLocationsList.tsx`): returns `null` for an empty list, otherwise `<ul aria-label="Found places">` with `<li><button type="button">` per place; the row text comes from `formatLocationHeader` (it already handles a missing region). Matches the decisions logged above.
 - **Concepts explained (student explained back, coach confirmed):** `key` lets React tell rows apart when the list changes; with an index as the key, row 2 stays "row 2" even if it is another city now. `aria-label` on the list gives a screen-reader user the same orientation a heading gives a sighted one. The row is tied to its place in one spot: `onClick={() => onSelect(place)}` inside `map`, where the arrow function closes over the `place` of that step.
 - **TODO:** Tests of the list (decision about what to test is still to be made); connect the list in `App`; `useCurrentResult`.
+
+## 2026-12-15 — Tests of `SearchedLocationsList`
+
+- **Did:** No code. The options (render, click, keyboard, empty list) were shown with criteria and reading.
+- **Decision & justification:** Deferred by student — first bring the search to a working state; revisit tests of the list after that.
+- **TODO:** Revisit: what to test in the list, and tests of `useLocationSearch`.
+
+## 2026-12-15 — Planning: where the selected place is stored
+
+- **Did:** No code. Student described the plan for `useCurrentResult`, the result block and the connection in `App`. Student's plan for `select`: dispatch `removed` (drops the previous selected place, if any), then `added` (puts the new place with `status: 'loading'`); the block then requests the weather for it.
+- **Options considered:** (A) the selected place inside the saved-locations reducer state; (B) a separate small state inside `useCurrentResult`; (C) another way. Criteria: how "selected" differs from "saved" and what Save does with each; what the saved list shows while the user is only choosing; who requests the weather and when; testing it on its own. Reading: `docs/hooks.md` → Basic Hooks (`useState`), Advanced Hooks (`useReducer`).
+- **Decision & justification (student's words):** B. The selected place is stored apart from the saved list, in a second `useReducer` with the same reducer function inside `useCurrentResult`. Only Save changes the main list: it adds the place once the weather has arrived. So a choice does not create extra cards, and it can be tested separately.
+- **Concepts explained:** None.
+- **TODO:** `useCurrentResult` (`select`, `clear`); the result block with Save; `App`: list, block, `handleSearch` with reset, "No places found" message. Open: what Save does if the weather request is still loading or failed; who fires the weather request (the block, as the student said, via `useWeatherRequest`?).
+
+## 2026-12-16 — Hook `useCurrentResult`
+
+- **Did:** Student wrote `useCurrentResult` (`src/hooks/useCurrentResult.ts`): a second `useReducer(savedLocationsReducer, [])`; `selected` is the first item; `select(place, units)` dispatches `removed` for the previous place, then `added` with `status: 'loading'`; `clear` removes the selected place; the weather is requested by `useWeatherRequest`. Format and lint run by the student. Matches the decision logged above.
+- **Concepts explained (student explained back, coach confirmed against the code):** A request for the first place is cancelled when the user picks another one: the effect dependencies change, React runs the cleanup of the old effect (`controller.abort()`), and `loadWeather` also checks `signal.aborted` before dispatching, so a late answer is ignored. The order `clear()` then `added` matters: with the opposite order, choosing the same place twice gives `added` ignored (the id exists), then `removed` — the result disappears although the user clicked it.
+- **TODO:** The result block with Save (what Save does while the weather is loading or failed — still open); `App`: list, block, `handleSearch` with reset, "No places found" message.
+
+## 2026-12-16 — Planning: Save and Retry in the result block
+
+- **Did:** No code. Student decided how Save behaves while the weather is not ready.
+- **Options considered:** (A) Save hidden until the weather arrives; (B) shown but disabled; (C) active, saving the place as it is; (D) another way. Criteria: the earlier decision "Save adds the place once the weather has arrived"; whether the user can see why Save is unavailable; what the user can do after an error. Reading: `docs/TASK.md`, `docs/hooks.md` → `useEffect`.
+- **Decision & justification (student's words):** Save is always shown but disabled until the weather is there; the reason is visible next to it (loading or error). On an error the block has Retry. A place without weather cannot be saved.
+- **Concepts explained:** None.
+- **TODO:** The result block (weather of the selected place, Save, Retry); how Retry restarts the request (the reducer already has `refetchStarted`); `App`: list, block, `handleSearch` with reset, "No places found" message.
