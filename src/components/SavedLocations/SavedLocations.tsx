@@ -1,12 +1,12 @@
-import { useId } from 'react';
+import { useId, type Dispatch } from 'react';
 import type { SavedLocation } from '../../types/weather';
-import { SavedLocationItem } from '../SavedLocationItem/SavedLocationItem';
 import './SavedLocations.css';
+import type { SavedLocationsAction } from '../../state/savedLocationsReducer';
+import { SavedLocationCard } from '../SavedLocationCard/SavedLocationCard';
 
 interface SavedLocationProps {
   locations: SavedLocation[];
-  onRefetch: (id: string) => void;
-  onRemove: (id: string) => void;
+  dispatch: Dispatch<SavedLocationsAction>;
 }
 
 const CLASSES = {
@@ -17,7 +17,7 @@ const CLASSES = {
   listItem: 'saved-locations__list-item',
 };
 
-export function SavedLocations({ locations, onRefetch, onRemove }: SavedLocationProps) {
+export function SavedLocations({ locations, dispatch }: SavedLocationProps) {
   const headingId = useId();
   const isEmpty = locations.length === 0;
   return (
@@ -32,7 +32,7 @@ export function SavedLocations({ locations, onRefetch, onRemove }: SavedLocation
         <ul className={CLASSES.list}>
           {locations.map((location) => (
             <li className={CLASSES.listItem} key={location.id}>
-              <SavedLocationItem location={location} onRefetch={onRefetch} onRemove={onRemove} />
+              <SavedLocationCard location={location} dispatch={dispatch} />
             </li>
           ))}
         </ul>

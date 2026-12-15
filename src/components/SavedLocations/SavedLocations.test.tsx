@@ -40,7 +40,7 @@ const baseLocations: SavedLocation[] = [
 
 describe('SavedLocations', () => {
   it('renders empty state and hides list when locations array is empty', () => {
-    render(<SavedLocations locations={[]} onRefetch={vi.fn()} onRemove={vi.fn()} />);
+    render(<SavedLocations locations={[]} dispatch={vi.fn()} />);
 
     expect(
       screen.getByRole('heading', { name: /saved locations/iu, level: 2 }),
@@ -52,7 +52,7 @@ describe('SavedLocations', () => {
   });
 
   it('renders a list for each saved location', () => {
-    render(<SavedLocations locations={baseLocations} onRefetch={vi.fn()} onRemove={vi.fn()} />);
+    render(<SavedLocations locations={baseLocations} dispatch={vi.fn()} />);
 
     const items = screen.getAllByRole('listitem');
     expect(items).toHaveLength(2);
@@ -64,15 +64,14 @@ describe('SavedLocations', () => {
     ).not.toBeInTheDocument();
   });
 
-  it('passes the location id to the callbacks of the matching card', async () => {
-    const onRefetch = vi.fn();
-    const onRemove = vi.fn();
-    render(<SavedLocations locations={baseLocations} onRefetch={onRefetch} onRemove={onRemove} />);
+  it('sends the events of the matching card to dispatch', async () => {
+    const dispatch = vi.fn();
+    render(<SavedLocations locations={baseLocations} dispatch={dispatch} />);
 
     await userEvent.click(screen.getByRole('button', { name: /remove tokyo/iu }));
     await userEvent.click(screen.getByRole('button', { name: /refetch berlin/iu }));
 
-    expect(onRemove).toHaveBeenCalledWith('tokyo-2');
-    expect(onRefetch).toHaveBeenCalledWith('berlin-1');
+    expect(dispatch).toHaveBeenCalledWith({ type: 'removed', id: 'tokyo-2' });
+    expect(dispatch).toHaveBeenCalledWith({ type: 'refetchStarted', id: 'berlin-1' });
   });
 });
