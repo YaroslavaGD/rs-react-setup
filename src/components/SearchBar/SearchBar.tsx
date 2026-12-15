@@ -10,6 +10,8 @@ const CLASSES = {
   status: 'search-bar__status',
   error: 'search-bar__error',
   srOnly: 'sr-only',
+  unit: 'search-bar__unit',
+  unitLabel: 'search-bar__unit-label',
 };
 
 interface SearchBarProps {
@@ -18,22 +20,36 @@ interface SearchBarProps {
   error?: string;
 }
 
-interface UnitsSelectProps {
+const UNIT_OPTIONS: { value: Units; label: string }[] = [
+  { value: 'metric', label: 'Metric' },
+  { value: 'imperial', label: 'Imperial' },
+];
+
+interface UnitsToggleProps {
   value: Units;
   onChange: (units: Units) => void;
 }
 
-function UnitsSelect({ value, onChange }: UnitsSelectProps) {
+function UnitsToggle({ value, onChange }: UnitsToggleProps) {
+  const groupName = useId();
+
   return (
-    <select
-      className={CLASSES.units}
-      aria-label="Units"
-      value={value}
-      onChange={(event) => onChange(event.target.value === 'imperial' ? 'imperial' : 'metric')}
-    >
-      <option value="metric">Metric</option>
-      <option value="imperial">Imperial</option>
-    </select>
+    <fieldset className={CLASSES.units}>
+      <legend className={CLASSES.srOnly}>Units</legend>
+      {UNIT_OPTIONS.map((option) => (
+        <label key={option.value} className={CLASSES.unit}>
+          <input
+            className={CLASSES.srOnly}
+            type="radio"
+            name={groupName}
+            value={option.value}
+            checked={value === option.value}
+            onChange={() => onChange(option.value)}
+          />
+          <span className={CLASSES.unitLabel}>{option.label}</span>
+        </label>
+      ))}
+    </fieldset>
   );
 }
 
@@ -93,7 +109,7 @@ export function SearchBar({ onSearch, isSearching, error }: SearchBarProps) {
           placeholder="Search location [e.g. Berlin, Paris]"
         />
 
-        <UnitsSelect value={units} onChange={setUnits} />
+        <UnitsToggle value={units} onChange={setUnits} />
 
         <button className={CLASSES.submit} type="submit">
           Search
