@@ -16,8 +16,8 @@
 }
 
 .search-bar__units {
-  display: flex;
-  min-width: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
   margin: 0;
   padding: 0;
   border: 0;
@@ -28,8 +28,10 @@
 }
 
 .search-bar__unit-label {
+  flex: 1;
   display: flex;
   align-items: center;
+  justify-content: center;
   min-height: var(--control-height);
   padding: 0 var(--space-3);
   background-color: var(--color-bg-highlight);
