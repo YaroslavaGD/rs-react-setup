@@ -6,7 +6,7 @@ import { SearchBar } from './components/SearchBar/SearchBar';
 import { useLocationSearch } from './hooks/useLocationSearch';
 import { SearchedLocationsList } from './components/SearchedLocationsList/SearchedLocationsList';
 import { useCurrentResult } from './hooks/useCurrentResult';
-import { CurrentResult } from './components/CurrentResult/CurrentResutl';
+import { CurrentResult } from './components/CurrentResult/CurrentResult';
 import type { SavedLocation, Units } from './types/weather';
 export function App() {
   const [locations, dispatch] = useReducer(savedLocationsReducer, MOCK_SAVED_LOCATIONS);
