@@ -403,3 +403,45 @@
 - **Did:** Student computed `isSaved` in `App` from the saved list by `id`, passed it to `CurrentResult` (Save is `aria-disabled`, "Already in saved locations." is shown), added `CurrentResult.css` and a two-column layout on wide screens. Checked by the coach: type check, lint and 48 tests pass; format check fails on `App.tsx`, `CurrentResult.tsx`, `CurrentResult.css`. Matches the decision logged above.
 - **Concepts explained:** None.
 - **TODO:** Run `pnpm format`; remove commented-out CSS; tests of `CurrentResult`.
+
+## 2026-12-16 — Why `isSaved` is derived
+
+- **Did:** No code. Student explained the concept back.
+- **Concepts explained (student's words, coach confirmed):** `isSaved` is computed from the list, not stored: a second source of truth would have to be updated on Save, Remove and load, and after a forgotten update Save would stay blocked for a place that is no longer in the list.
+- **TODO:** Format; manual check of the duplicate block; tests of `CurrentResult`.
+
+## 2026-12-16 — Planning: units switch and the current result
+
+- **Did:** No code. Student found the problem herself: after switching metric/imperial the block of the current result keeps the old units until she searches and picks the place again.
+- **Options considered:** Not listed by the coach: the student brought the problem together with her decision.
+- **Decision & justification (student's words):** Units are lifted into `App`, and the switch controls the result block at once. Saved cards still keep the units they were saved with.
+- **Concepts explained:** None.
+- **TODO:** Implement; decide which units Save stores; how `SearchBar` receives the units and reports the change.
+
+## 2026-12-16 — Units lifted into `App`
+
+- **Did:** Student moved `units` into `App` (`SearchBar` receives `units` and `onUnitsChange`), showed the current result as `{ ...selected, units }`, and updated the `SearchBar` tests (one new). She also made Save replace a card saved with other units (`removed`, then `added`), with a hint in the block. Checked by the coach: type check and format pass, 49 tests pass, lint warns that `App` is over 50 lines.
+- **Decision & justification (replace on other units):** Not stated yet. It changes the earlier decision "units are not replaced: a place is identified by `id`"; the reason was asked.
+- **Concepts explained:** None.
+- **TODO:** Reason for replacing; remove the commented-out line in `SearchBar`; the lint warning on `App`; whether `useLocationSearch` still needs to return `units`.
+
+## 2026-12-16 — Reason for replacing a card saved with other units
+
+- **Did:** No code. Student gave the reason for the change logged above.
+- **Decision & justification (student's words):** "I replace it because the user wants the same place in the new units." This replaces the earlier "units are not replaced"; a place is still identified by `id`, and Save stays blocked when the units are the same.
+- **Concepts explained:** None.
+- **TODO:** Check where the replaced card lands in the list; remove the commented-out line in `SearchBar`; the lint warning on `App`.
+
+## 2026-12-16 — Planning: a hook for the saved locations
+
+- **Did:** No code. Student chose what to move out of `App` to shorten it.
+- **Options considered:** Not listed by the coach: the student was asked which part of `App` can be moved out and what its parts have in common.
+- **Decision & justification (student's words):** Move everything about the saved locations list into a hook. It will soon be needed for `useLocalStorage` anyway, so the work is not wasted.
+- **Concepts explained:** None.
+- **TODO:** Write the hook (what it returns, where `isSaved` / `willReplace` and `handleSave` live); persistence with `useLocalStorage` is a separate step.
+
+## 2026-12-16 — Hook `useSavedLocations`
+
+- **Did:** Student moved the saved list into `useSavedLocations(current, onSaved)`; it returns `locations`, `dispatch`, `isSaved`, `willReplace`, `save`. Checked by the coach: type check, lint (the `App` length warning is gone) and format pass, 49 tests pass, coverage lines 83.41%. The new hook and `CurrentResult` have little test coverage.
+- **Concepts explained:** None.
+- **TODO:** Commit (`vite.config.ts` separately); persistence with `useLocalStorage`; tests of the hooks and `CurrentResult`.

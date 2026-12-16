@@ -11,6 +11,7 @@ const CLASSES = {
 interface CurrentResultProps {
   location: SavedLocation;
   isSaved: boolean;
+  willReplace: boolean;
   onSave: (location: SavedLocation) => void;
   onRetry: () => void;
   onDismiss: () => void;
@@ -19,6 +20,7 @@ interface CurrentResultProps {
 export function CurrentResult({
   location,
   isSaved,
+  willReplace,
   onSave,
   onRetry,
   onDismiss,
@@ -33,6 +35,9 @@ export function CurrentResult({
         <output className={CLASSES.hint}>Fetching weather...</output>
       )}
       {isSaved && <output className={CLASSES.hint}>Already in saved locations.</output>}
+      {willReplace && (
+        <output className={CLASSES.hint}>Saved with other units. Save replaces it.</output>
+      )}
       <button
         className={CLASSES.save}
         type="button"

@@ -15,9 +15,11 @@ const CLASSES = {
 };
 
 interface SearchBarProps {
-  onSearch: (query: string, units: Units) => void;
   isSearching: boolean;
+  units: Units;
   error?: string;
+  onSearch: (query: string, units: Units) => void;
+  onUnitsChange: (units: Units) => void;
 }
 
 const UNIT_OPTIONS: { value: Units; label: string }[] = [
@@ -71,10 +73,9 @@ function SearchFeedback({ isSearching, message }: SearchFeedbackProps) {
   );
 }
 
-export function SearchBar({ onSearch, isSearching, error }: SearchBarProps) {
+export function SearchBar({ isSearching, units, error, onSearch, onUnitsChange }: SearchBarProps) {
   const inputId = useId();
   const [query, setQuery] = useState('');
-  const [units, setUnits] = useState<Units>('metric');
   const [hint, setHint] = useState<string>();
 
   function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
@@ -109,7 +110,7 @@ export function SearchBar({ onSearch, isSearching, error }: SearchBarProps) {
           placeholder="Search location [e.g. Berlin, Paris]"
         />
 
-        <UnitsToggle value={units} onChange={setUnits} />
+        <UnitsToggle value={units} onChange={onUnitsChange} />
 
         <button className={CLASSES.submit} type="submit">
           Search

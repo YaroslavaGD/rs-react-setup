@@ -1,5 +1,4 @@
 .current-result {
-  /* --icon-size: 160px; */
   display: grid;
   gap: var(--gap-stack);
 }
@@ -10,10 +9,6 @@
   font-family: var(--font-mono);
   font-size: var(--text-meta);
 }
-/* 
-.current-result .saved-location-item {
-  min-height: calc(var(--icon-size) + var(--space-4));
-} */
 
 @media (min-width: 640px) {
   .current-result {

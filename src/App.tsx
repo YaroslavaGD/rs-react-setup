@@ -1,48 +1,51 @@
-import { useReducer } from 'react';
-import { MOCK_SAVED_LOCATIONS } from './mocks/savedLocations.mock';
+import { useState } from 'react';
 import { SavedLocations } from './components/SavedLocations/SavedLocations';
-import { savedLocationsReducer } from './state/savedLocationsReducer';
 import { SearchBar } from './components/SearchBar/SearchBar';
 import { useLocationSearch } from './hooks/useLocationSearch';
 import { SearchedLocationsList } from './components/SearchedLocationsList/SearchedLocationsList';
 import { useCurrentResult } from './hooks/useCurrentResult';
 import { CurrentResult } from './components/CurrentResult/CurrentResult';
-import type { SavedLocation, Units } from './types/weather';
+import type { Units } from './types/weather';
+import { useSavedLocations } from './hooks/useSavedLocations';
 export function App() {
-  const [locations, dispatch] = useReducer(savedLocationsReducer, MOCK_SAVED_LOCATIONS);
-  const { search, status, error, searchedLocations, units, query } = useLocationSearch();
+  const { search, status, error, searchedLocations, query } = useLocationSearch();
   const { selected, select, clear, retry } = useCurrentResult();
+  const [units, setUnits] = useState<Units>('metric');
+  const current = selected && { ...selected, units };
 
   const isEmpty = status === 'success' && searchedLocations.length === 0;
-  const isSaved = selected !== undefined && locations.some((item) => item.id === selected.id);
+
+  const { locations, dispatch, isSaved, willReplace, save } = useSavedLocations(current, clear);
 
   function handleSearch(nextQuery: string, nextUnits: Units) {
     clear();
     search(nextQuery, nextUnits);
   }
 
-  function handleSave(location: SavedLocation) {
-    dispatch({ type: 'added', location });
-    clear();
-  }
-
   return (
     <main className="app-shell">
       <h1>Weather Dashboard</h1>
-      <SearchBar onSearch={handleSearch} isSearching={status === 'loading'} error={error} />
+      <SearchBar
+        units={units}
+        isSearching={status === 'loading'}
+        error={error}
+        onSearch={handleSearch}
+        onUnitsChange={setUnits}
+      />
       {isEmpty && <output>No places found for “{query}”. Check the spelling.</output>}
 
       <SearchedLocationsList
         searchedLocations={searchedLocations}
-        onSelect={(place) => select(place, units ?? 'metric')}
+        onSelect={(place) => select(place, units)}
       />
 
       <div className="app-main">
-        {selected && (
+        {current && (
           <CurrentResult
-            location={selected}
+            location={current}
+            willReplace={willReplace}
             isSaved={isSaved}
-            onSave={handleSave}
+            onSave={save}
             onRetry={retry}
             onDismiss={clear}
           />
