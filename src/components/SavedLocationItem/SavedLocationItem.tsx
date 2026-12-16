@@ -68,7 +68,7 @@ function Metrics({ weather, units, status, error }: MetricsProps) {
   const emptyLabel = status === 'error' ? 'Offline' : 'Awaiting reading';
   const label = weather ? getWeatherDescription(weather.code) : emptyLabel;
   const isOffline = !weather && status === 'error';
-  const isStale = Boolean(weather && error);
+  const isStale = weather !== undefined && (error !== undefined || status === 'loading');
 
   return (
     <div className={CLASSES.body}>
