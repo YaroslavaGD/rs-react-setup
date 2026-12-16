@@ -14,6 +14,7 @@ export function App() {
   const { selected, select, clear, retry } = useCurrentResult();
 
   const isEmpty = status === 'success' && searchedLocations.length === 0;
+  const isSaved = selected !== undefined && locations.some((item) => item.id === selected.id);
 
   function handleSearch(nextQuery: string, nextUnits: Units) {
     clear();
@@ -36,11 +37,19 @@ export function App() {
         onSelect={(place) => select(place, units ?? 'metric')}
       />
 
-      {selected && (
-        <CurrentResult location={selected} onSave={handleSave} onRetry={retry} onDismiss={clear} />
-      )}
+      <div className="app-main">
+        {selected && (
+          <CurrentResult
+            location={selected}
+            isSaved={isSaved}
+            onSave={handleSave}
+            onRetry={retry}
+            onDismiss={clear}
+          />
+        )}
 
-      <SavedLocations locations={locations} dispatch={dispatch} />
+        <SavedLocations locations={locations} dispatch={dispatch} />
+      </div>
     </main>
   );
 }

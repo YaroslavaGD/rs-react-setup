@@ -374,3 +374,32 @@
 - **Decision & justification (student's words):** Save is always shown but disabled until the weather is there; the reason is visible next to it (loading or error). On an error the block has Retry. A place without weather cannot be saved.
 - **Concepts explained:** None.
 - **TODO:** The result block (weather of the selected place, Save, Retry); how Retry restarts the request (the reducer already has `refetchStarted`); `App`: list, block, `handleSearch` with reset, "No places found" message.
+
+## 2026-12-16 — `CurrentResult`, connection in `App`, `SearchBar` tests
+
+- **Did:** Recorded after the fact from the commits. Student wrote `CurrentResult` (reuses `SavedLocationItem`; Save with `aria-disabled` until the status is `success`), added `retry` to `useCurrentResult`, connected the candidate list and the result block in `App` (`handleSearch` clears the choice, "No places found" message, `handleSave`), and added two `SearchBar` tests. Checked by the coach: type check and lint pass, 48 tests pass, coverage lines 82.72%; `CurrentResult` has no tests. Uncommitted: coverage `include` / `exclude` in `vite.config.ts`.
+- **Decision & justification (`SearchBar` tests):** Unresolved (not student's call) — the coach had not asked about them.
+- **Concepts explained:** None.
+- **TODO:** Why `aria-disabled` and not `disabled`; what Save does for an already saved place; tests of `CurrentResult`, the list and the hooks; `App` still starts from `MOCK_SAVED_LOCATIONS`.
+
+## 2026-12-16 — `aria-disabled` on Save and Refetch
+
+- **Did:** No code. Student explained the choice already made in the code.
+- **Options considered:** Not listed by the coach: the student was asked why `aria-disabled` and not `disabled`, and what it changes for keyboard users.
+- **Decision & justification (student's words):** Save and Refetch use `aria-disabled`, not `disabled`: the button stays in the Tab order and does not lose focus, the reason is visible next to it, and the guard against a click is in the handler.
+- **Concepts explained:** None.
+- **TODO:** What Save does for an already saved place; tests of `CurrentResult`.
+
+## 2026-12-16 — Planning: Save for an already saved place
+
+- **Did:** No code. Student found the problem: `added` is ignored for an existing `id`, then `clear()` closes the block, so Save looks as if it worked although nothing appeared. Student named it her own oversight in `handleSave`.
+- **Options considered:** (A) say "already saved" after the click; (B) show it in the result block in advance and disable Save; (C) refresh the weather of the saved card; (D) own option. Criteria: when the user learns about the duplicate; what happens to the result block; other units of the saved card; new events or state and where the check lives. Reading: `docs/TASK.md`, `docs/hooks.md` → `useState`.
+- **Decision & justification (student's words):** B. The duplicate is blocked in advance: the user learns about it before the click, not after. The `isSaved` check is computed from the list and not stored separately, so it cannot get out of step with it. Units are not replaced: a place is identified by `id`.
+- **Concepts explained:** None.
+- **TODO:** Implement `isSaved` and the reason text next to Save; tests of `CurrentResult` (loading, error, already saved).
+
+## 2026-12-16 — Block Save for an already saved place
+
+- **Did:** Student computed `isSaved` in `App` from the saved list by `id`, passed it to `CurrentResult` (Save is `aria-disabled`, "Already in saved locations." is shown), added `CurrentResult.css` and a two-column layout on wide screens. Checked by the coach: type check, lint and 48 tests pass; format check fails on `App.tsx`, `CurrentResult.tsx`, `CurrentResult.css`. Matches the decision logged above.
+- **Concepts explained:** None.
+- **TODO:** Run `pnpm format`; remove commented-out CSS; tests of `CurrentResult`.
