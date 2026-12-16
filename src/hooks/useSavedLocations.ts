@@ -1,10 +1,9 @@
 import { useReducer } from 'react';
-import { MOCK_SAVED_LOCATIONS } from '../mocks/savedLocations.mock';
 import type { SavedLocation } from '../types/weather';
 import { savedLocationsReducer } from '../state/savedLocationsReducer';
 
 export function useSavedLocations(current: SavedLocation | undefined, onSaved: () => void) {
-  const [locations, dispatch] = useReducer(savedLocationsReducer, MOCK_SAVED_LOCATIONS);
+  const [locations, dispatch] = useReducer(savedLocationsReducer, []);
 
   const saved = current && locations.find((item) => item.id === current.id);
   const isSaved = saved !== undefined && saved.units === current?.units;
