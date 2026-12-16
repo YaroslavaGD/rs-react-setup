@@ -1,0 +1,8 @@
+.brick-icon {
+  position: absolute;
+  top: 0;
+  right: var(--space-3);
+  width: var(--icon-size);
+  height: auto;
+  pointer-events: none;
+}

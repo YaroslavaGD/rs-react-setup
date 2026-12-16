@@ -1,20 +1,61 @@
-/**
- * Placeholder starting point.
- *
- * This is a coaching starter, not a finished app. Do NOT ask the AI to fill in
- * the whole Weather Dashboard here — read TASK.md, plan the approach with your
- * assistant, and build it in small, understood steps. Replace this component as
- * you go, and record each decision in CHANGELOG.md.
- */
+import { useState } from 'react';
+import { SavedLocations } from './components/SavedLocations/SavedLocations';
+import { SearchBar } from './components/SearchBar/SearchBar';
+import { useLocationSearch } from './hooks/useLocationSearch';
+import { SearchedLocationsList } from './components/SearchedLocationsList/SearchedLocationsList';
+import { useCurrentResult } from './hooks/useCurrentResult';
+import { CurrentResult } from './components/CurrentResult/CurrentResult';
+import type { Units } from './types/weather';
+import { useSavedLocations } from './hooks/useSavedLocations';
+import { Header } from './components/header/Header';
+import { Footer } from './components/footer/Footer';
 export function App() {
+  const { search, status, error, searchedLocations, query } = useLocationSearch();
+  const { selected, select, clear, retry } = useCurrentResult();
+  const [units, setUnits] = useState<Units>('metric');
+  const current = selected && { ...selected, units };
+
+  const isEmpty = status === 'success' && searchedLocations.length === 0;
+
+  const { locations, dispatch, isSaved, willReplace, save } = useSavedLocations(current, clear);
+
+  function handleSearch(nextQuery: string, nextUnits: Units) {
+    clear();
+    search(nextQuery, nextUnits);
+  }
+
   return (
-    <main>
-      <h1>Weather Dashboard — start here</h1>
-      <p>
-        Open <code>TASK.md</code> for the requirements, then work through them with your AI
-        assistant as a coach (see <code>CLAUDE.md</code>). Log every decision in{' '}
-        <code>CHANGELOG.md</code>.
-      </p>
+    <main className="app-shell">
+      <Header />
+      <SearchBar
+        units={units}
+        isSearching={status === 'loading'}
+        error={error}
+        onSearch={handleSearch}
+        onUnitsChange={setUnits}
+      />
+      {isEmpty && <output>No places found for “{query}”. Check the spelling.</output>}
+
+      <SearchedLocationsList
+        searchedLocations={searchedLocations}
+        onSelect={(place) => select(place, units)}
+      />
+
+      <div className="app-main">
+        {current && (
+          <CurrentResult
+            location={current}
+            willReplace={willReplace}
+            isSaved={isSaved}
+            onSave={save}
+            onRetry={retry}
+            onDismiss={clear}
+          />
+        )}
+
+        <SavedLocations locations={locations} dispatch={dispatch} />
+      </div>
+      <Footer />
     </main>
   );
 }

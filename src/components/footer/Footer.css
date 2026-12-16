@@ -1,0 +1,14 @@
+.app-footer {
+  margin-top: auto;
+  padding-top: var(--space-4);
+  border-top: var(--border-width) solid var(--color-border-subtle);
+  color: var(--color-ink-muted);
+  font-family: var(--font-mono);
+  font-size: var(--text-badge);
+  letter-spacing: var(--tracking-title);
+  text-transform: uppercase;
+}
+
+.app-footer p {
+  margin: 0;
+}
