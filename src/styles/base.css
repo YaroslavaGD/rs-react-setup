@@ -78,6 +78,8 @@ input::placeholder {
 }
 
 .app-shell {
+  min-height: 100vh;
+  min-height: 100dvh;
   max-width: var(--container-max);
   margin: 0 auto;
   padding: var(--gap-page) var(--gap-grid);

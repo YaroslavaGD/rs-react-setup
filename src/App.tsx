@@ -7,6 +7,8 @@ import { useCurrentResult } from './hooks/useCurrentResult';
 import { CurrentResult } from './components/CurrentResult/CurrentResult';
 import type { Units } from './types/weather';
 import { useSavedLocations } from './hooks/useSavedLocations';
+import { Header } from './components/header/Header';
+import { Footer } from './components/footer/Footer';
 export function App() {
   const { search, status, error, searchedLocations, query } = useLocationSearch();
   const { selected, select, clear, retry } = useCurrentResult();
@@ -24,7 +26,7 @@ export function App() {
 
   return (
     <main className="app-shell">
-      <h1>Weather Dashboard</h1>
+      <Header />
       <SearchBar
         units={units}
         isSearching={status === 'loading'}
@@ -53,6 +55,7 @@ export function App() {
 
         <SavedLocations locations={locations} dispatch={dispatch} />
       </div>
+      <Footer />
     </main>
   );
 }
