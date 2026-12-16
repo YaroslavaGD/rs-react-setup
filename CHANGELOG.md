@@ -445,3 +445,25 @@
 - **Did:** Student moved the saved list into `useSavedLocations(current, onSaved)`; it returns `locations`, `dispatch`, `isSaved`, `willReplace`, `save`. Checked by the coach: type check, lint (the `App` length warning is gone) and format pass, 49 tests pass, coverage lines 83.41%. The new hook and `CurrentResult` have little test coverage.
 - **Concepts explained:** None.
 - **TODO:** Commit (`vite.config.ts` separately); persistence with `useLocalStorage`; tests of the hooks and `CurrentResult`.
+
+## 2026-12-16 — Planning: what survives a reload
+
+- **Did:** No code. Student decided what goes into `localStorage`.
+- **Options considered:** Not listed by the coach: the student was asked what of `status`, `weather`, `error` to keep, and what happens to a card that was `loading` at reload time.
+- **Decision & justification (student's words):** `localStorage` holds the places and the last weather snapshot. `status` and `error` are reset on load: all cards start as `loading` and refresh themselves, because the previous request is no longer running after a reload.
+- **Concepts explained:** None.
+- **TODO:** The `useLocalStorage` hook boundary; what happens with broken or missing stored data; tests.
+
+## 2026-12-16 — Hook `useLocalStorage`
+
+- **Did:** Student wrote a generic `useLocalStorage(key, initialValue)` (lazy read with `try/catch`, write in an effect) and used it in `useSavedLocations`; the mock list is no longer the starting value; `status` and `error` are reset in a mount effect. Checked by the coach: 49 tests pass; type check and lint fail on the unused `useReducer` import; format check fails on both hook files.
+- **Decision & justification (generic hook):** Choice visible in the code (option A). Justification not stated yet; asked.
+- **Concepts explained:** None.
+- **TODO:** Justification; fix lint and format; valid JSON of the wrong shape; tests of the hooks.
+
+## 2026-12-16 — Reason for a generic `useLocalStorage`
+
+- **Did:** No code. Student gave the reason for the choice logged above.
+- **Decision & justification (student's words):** The hook can only read JSON by a key and write it on change; this does not depend on weather, and everything that knows about places (the key, resetting statuses) stays in `useSavedLocations`, so the hook can be tested separately on any simple value.
+- **Concepts explained:** None.
+- **TODO:** Fix lint and format; valid JSON of the wrong shape; tests of the hooks.
